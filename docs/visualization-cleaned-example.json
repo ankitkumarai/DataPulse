@@ -1,0 +1,894 @@
+{
+  "dataset_id": "ce5b14c8-5460-44e4-b38b-7d1ef2f7349c",
+  "source": "cleaned",
+  "visualization_version": "phase7-v1",
+  "row_count": 20,
+  "column_count": 6,
+  "charts": [
+    {
+      "chart_id": "missingness_bar:5b5b4836f721b4105af6255ff9e4c54ec4228c371a65be26b8b310e65a00a9c5",
+      "chart_type": "missingness_bar",
+      "title": "missingness_bar: amount / date",
+      "description": "Observed missingness warrants a bounded column overview.",
+      "reason": "Observed missingness warrants a bounded column overview.",
+      "priority": 10,
+      "x_column": null,
+      "y_column": null,
+      "color_column": null,
+      "aggregation": "eda_missing_counts",
+      "data_columns": [
+        "amount",
+        "date"
+      ],
+      "evidence": {
+        "eligible_columns": 2,
+        "displayed_columns": 2,
+        "missing_percentages": [
+          5.0,
+          5.0
+        ]
+      },
+      "warnings": [],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 20,
+        "sample_size": 20
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "hovertemplate": "%{text}<br>Count: %{y}<extra></extra>",
+            "text": [
+              "amount",
+              "date"
+            ],
+            "x": [
+              "category-0",
+              "category-1"
+            ],
+            "y": [
+              1,
+              1
+            ],
+            "type": "bar"
+          }
+        ],
+        "layout": {
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "missingness_bar: amount / date"
+          },
+          "xaxis": {
+            "categoryarray": [
+              "category-0",
+              "category-1"
+            ],
+            "categoryorder": "array",
+            "tickmode": "array",
+            "ticktext": [
+              "amount",
+              "date"
+            ],
+            "tickvals": [
+              "category-0",
+              "category-1"
+            ]
+          },
+          "yaxis": {
+            "title": {
+              "text": "Count"
+            }
+          }
+        }
+      }
+    },
+    {
+      "chart_id": "histogram:baf6d3d919fbceb85ff98cbc712036746d786b254642af18d4d43a92b341c419",
+      "chart_type": "histogram",
+      "title": "histogram: profit",
+      "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+      "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+      "priority": 20,
+      "x_column": "profit",
+      "y_column": null,
+      "color_column": null,
+      "aggregation": "equal_width_histogram_counts",
+      "data_columns": [
+        "profit"
+      ],
+      "evidence": {
+        "semantic_type": "numeric",
+        "finite_count": 20,
+        "missing_count": 0,
+        "is_identifier": false,
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 0,
+        "bin_count": 5,
+        "bin_edges": [
+          0.0,
+          7.6000000000000005,
+          15.200000000000001,
+          22.800000000000004,
+          30.400000000000002,
+          38.0
+        ],
+        "excluded_rows": 0
+      },
+      "warnings": [
+        "Histogram counts use all finite observations; last bin includes the upper edge."
+      ],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 20,
+        "sample_size": 20
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "hovertemplate": "Center: %{x}<br>Count: %{y}<extra></extra>",
+            "width": [
+              7.6000000000000005,
+              7.6000000000000005,
+              7.600000000000002,
+              7.599999999999998,
+              7.599999999999998
+            ],
+            "x": [
+              3.8000000000000003,
+              11.400000000000002,
+              19.0,
+              26.6,
+              34.2
+            ],
+            "y": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "type": "bar"
+          }
+        ],
+        "layout": {
+          "bargap": 0,
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "histogram: profit"
+          },
+          "xaxis": {
+            "title": {
+              "text": "profit"
+            }
+          },
+          "yaxis": {
+            "title": {
+              "text": "Finite observation count"
+            }
+          }
+        }
+      }
+    },
+    {
+      "chart_id": "box:b21ba6dadcc758b47e7f12edbc56763783d308541a17dad2f7bb2a8e8f5ae696",
+      "chart_type": "box",
+      "title": "box: profit",
+      "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+      "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+      "priority": 20,
+      "x_column": null,
+      "y_column": "profit",
+      "color_column": null,
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "data_columns": [
+        "profit"
+      ],
+      "evidence": {
+        "semantic_type": "numeric",
+        "finite_count": 20,
+        "missing_count": 0,
+        "is_identifier": false,
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 0,
+        "q1": 9.5,
+        "median": 19.0,
+        "q3": 28.5,
+        "excluded_rows": 0
+      },
+      "warnings": [
+        "Whiskers show the full finite min/max, not Tukey fences. Individual points are not rendered."
+      ],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 20,
+        "sample_size": 20
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "boxpoints": false,
+            "lowerfence": [
+              0.0
+            ],
+            "median": [
+              19.0
+            ],
+            "name": "profit",
+            "q1": [
+              9.5
+            ],
+            "q3": [
+              28.5
+            ],
+            "upperfence": [
+              38.0
+            ],
+            "type": "box"
+          }
+        ],
+        "layout": {
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "box: profit"
+          }
+        }
+      }
+    },
+    {
+      "chart_id": "histogram:f1a79fbee70a697510409d14b6499f27e1ea46f97f2cb6511f2480c8a9b3f458",
+      "chart_type": "histogram",
+      "title": "histogram: amount",
+      "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+      "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+      "priority": 20,
+      "x_column": "amount",
+      "y_column": null,
+      "color_column": null,
+      "aggregation": "equal_width_histogram_counts",
+      "data_columns": [
+        "amount"
+      ],
+      "evidence": {
+        "semantic_type": "numeric",
+        "finite_count": 19,
+        "missing_count": 1,
+        "is_identifier": false,
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 0,
+        "bin_count": 5,
+        "bin_edges": [
+          1.0,
+          4.6,
+          8.2,
+          11.799999999999999,
+          15.400000000000002,
+          19.0
+        ],
+        "excluded_rows": 1
+      },
+      "warnings": [
+        "Histogram counts use all finite observations; last bin includes the upper edge.",
+        "Missing/nonfinite plotting observations were excluded only from this chart."
+      ],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 19,
+        "sample_size": 19
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "hovertemplate": "Center: %{x}<br>Count: %{y}<extra></extra>",
+            "width": [
+              3.6,
+              3.6,
+              3.5999999999999988,
+              3.6000000000000028,
+              3.5999999999999988
+            ],
+            "x": [
+              2.8000000000000003,
+              6.3999999999999995,
+              10.0,
+              13.6,
+              17.2
+            ],
+            "y": [
+              4,
+              4,
+              3,
+              4,
+              4
+            ],
+            "type": "bar"
+          }
+        ],
+        "layout": {
+          "bargap": 0,
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "histogram: amount"
+          },
+          "xaxis": {
+            "title": {
+              "text": "amount"
+            }
+          },
+          "yaxis": {
+            "title": {
+              "text": "Finite observation count"
+            }
+          }
+        }
+      }
+    },
+    {
+      "chart_id": "box:4635013f7f7119fbb44e8bb424ad55c662c0253ef99b2ee05569ddef86434efb",
+      "chart_type": "box",
+      "title": "box: amount",
+      "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+      "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+      "priority": 20,
+      "x_column": null,
+      "y_column": "amount",
+      "color_column": null,
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "data_columns": [
+        "amount"
+      ],
+      "evidence": {
+        "semantic_type": "numeric",
+        "finite_count": 19,
+        "missing_count": 1,
+        "is_identifier": false,
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 0,
+        "q1": 5.5,
+        "median": 10.0,
+        "q3": 14.499999999999998,
+        "excluded_rows": 1
+      },
+      "warnings": [
+        "Whiskers show the full finite min/max, not Tukey fences. Individual points are not rendered.",
+        "Missing/nonfinite plotting observations were excluded only from this chart."
+      ],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 19,
+        "sample_size": 19
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "boxpoints": false,
+            "lowerfence": [
+              1.0
+            ],
+            "median": [
+              10.0
+            ],
+            "name": "amount",
+            "q1": [
+              5.5
+            ],
+            "q3": [
+              14.499999999999998
+            ],
+            "upperfence": [
+              19.0
+            ],
+            "type": "box"
+          }
+        ],
+        "layout": {
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "box: amount"
+          }
+        }
+      }
+    },
+    {
+      "chart_id": "bar:9176165ee2fbe49389e66369a0e8863feab02315954a2addee029b0d9dfe0ba3",
+      "chart_type": "bar",
+      "title": "bar: region",
+      "description": "Bounded category frequencies describe a repeated categorical variable.",
+      "reason": "Bounded category frequencies describe a repeated categorical variable.",
+      "priority": 30,
+      "x_column": "region",
+      "y_column": null,
+      "color_column": null,
+      "aggregation": "eda_top_category_counts",
+      "data_columns": [
+        "region"
+      ],
+      "evidence": {
+        "unique_count": 2,
+        "top_category_percentage": 50.0,
+        "displayed_categories": 2,
+        "total_categories": 2,
+        "displayed_observations": 20,
+        "omitted_observations": 0
+      },
+      "warnings": [],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 20,
+        "sample_size": 20
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "hovertemplate": "%{text}<br>Count: %{y}<extra></extra>",
+            "text": [
+              "South",
+              "North"
+            ],
+            "x": [
+              "category-0",
+              "category-1"
+            ],
+            "y": [
+              10,
+              10
+            ],
+            "type": "bar"
+          }
+        ],
+        "layout": {
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "bar: region"
+          },
+          "xaxis": {
+            "categoryarray": [
+              "category-0",
+              "category-1"
+            ],
+            "categoryorder": "array",
+            "tickmode": "array",
+            "ticktext": [
+              "South",
+              "North"
+            ],
+            "tickvals": [
+              "category-0",
+              "category-1"
+            ]
+          },
+          "yaxis": {
+            "title": {
+              "text": "Count"
+            }
+          }
+        }
+      }
+    },
+    {
+      "chart_id": "scatter:a12319222228724b438c0d3212f189f0c9bec4336f6b3164b427b5df832b05e2",
+      "chart_type": "scatter",
+      "title": "scatter: amount / profit",
+      "description": "EDA identifies a strong Pearson association; this is not evidence of causality.",
+      "reason": "EDA identifies a strong Pearson association; this is not evidence of causality.",
+      "priority": 40,
+      "x_column": "amount",
+      "y_column": "profit",
+      "color_column": null,
+      "aggregation": null,
+      "data_columns": [
+        "amount",
+        "profit"
+      ],
+      "evidence": {
+        "correlation": 1.0,
+        "correlation_method": "pearson",
+        "pair_count": 19,
+        "threshold": 0.7,
+        "excluded_rows": 1
+      },
+      "warnings": [
+        "Missing/nonfinite plotting observations were excluded only from this chart."
+      ],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 19,
+        "sample_size": 19
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "connectgaps": false,
+            "hovertemplate": "%{x}<br>%{y}<extra></extra>",
+            "mode": "markers",
+            "x": [
+              1.0,
+              2.0,
+              3.0,
+              4.0,
+              5.0,
+              6.0,
+              7.0,
+              8.0,
+              9.0,
+              10.0,
+              11.0,
+              12.0,
+              13.0,
+              14.0,
+              15.0,
+              16.0,
+              17.0,
+              18.0,
+              19.0
+            ],
+            "y": [
+              2.0,
+              4.0,
+              6.0,
+              8.0,
+              10.0,
+              12.0,
+              14.0,
+              16.0,
+              18.0,
+              20.0,
+              22.0,
+              24.0,
+              26.0,
+              28.0,
+              30.0,
+              32.0,
+              34.0,
+              36.0,
+              38.0
+            ],
+            "type": "scatter"
+          }
+        ],
+        "layout": {
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "scatter: amount / profit"
+          },
+          "xaxis": {
+            "title": {
+              "text": "amount"
+            }
+          },
+          "yaxis": {
+            "title": {
+              "text": "profit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "chart_id": "line:418d1d94388f672d5669d59947770ec3b9c17ff47408757b1e8b9cf5f67419cc",
+      "chart_type": "line",
+      "title": "line: date / profit",
+      "description": "Native datetimes and a varying numeric measure support an observation-level time view.",
+      "reason": "Native datetimes and a varying numeric measure support an observation-level time view.",
+      "priority": 50,
+      "x_column": "date",
+      "y_column": "profit",
+      "color_column": null,
+      "aggregation": null,
+      "data_columns": [
+        "date",
+        "profit"
+      ],
+      "evidence": {
+        "date_range_seconds": 1641600.0,
+        "finite_count": 20,
+        "duplicate_timestamp_count": 0,
+        "excluded_rows": 1
+      },
+      "warnings": [
+        "Observation-level line; duplicate timestamps retain source order. No trend or seasonality inference.",
+        "Missing/nonfinite plotting observations were excluded only from this chart."
+      ],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 19,
+        "sample_size": 19
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "connectgaps": false,
+            "hovertemplate": "%{x}<br>%{y}<extra></extra>",
+            "mode": "lines+markers",
+            "x": [
+              "2025-01-01T00:00:00",
+              "2025-01-03T00:00:00",
+              "2025-01-04T00:00:00",
+              "2025-01-05T00:00:00",
+              "2025-01-06T00:00:00",
+              "2025-01-07T00:00:00",
+              "2025-01-08T00:00:00",
+              "2025-01-09T00:00:00",
+              "2025-01-10T00:00:00",
+              "2025-01-11T00:00:00",
+              "2025-01-12T00:00:00",
+              "2025-01-13T00:00:00",
+              "2025-01-14T00:00:00",
+              "2025-01-15T00:00:00",
+              "2025-01-16T00:00:00",
+              "2025-01-17T00:00:00",
+              "2025-01-18T00:00:00",
+              "2025-01-19T00:00:00",
+              "2025-01-20T00:00:00"
+            ],
+            "y": [
+              0.0,
+              4.0,
+              6.0,
+              8.0,
+              10.0,
+              12.0,
+              14.0,
+              16.0,
+              18.0,
+              20.0,
+              22.0,
+              24.0,
+              26.0,
+              28.0,
+              30.0,
+              32.0,
+              34.0,
+              36.0,
+              38.0
+            ],
+            "type": "scatter"
+          }
+        ],
+        "layout": {
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "line: date / profit"
+          },
+          "xaxis": {
+            "title": {
+              "text": "date"
+            }
+          },
+          "yaxis": {
+            "title": {
+              "text": "profit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "chart_id": "line:7173bf46793dae0e751c94fbc2df48b4a8cd08a1495e2c612b72ed9ac59bc75f",
+      "chart_type": "line",
+      "title": "line: date / amount",
+      "description": "Native datetimes and a varying numeric measure support an observation-level time view.",
+      "reason": "Native datetimes and a varying numeric measure support an observation-level time view.",
+      "priority": 50,
+      "x_column": "date",
+      "y_column": "amount",
+      "color_column": null,
+      "aggregation": null,
+      "data_columns": [
+        "date",
+        "amount"
+      ],
+      "evidence": {
+        "date_range_seconds": 1641600.0,
+        "finite_count": 19,
+        "duplicate_timestamp_count": 0,
+        "excluded_rows": 2
+      },
+      "warnings": [
+        "Observation-level line; duplicate timestamps retain source order. No trend or seasonality inference.",
+        "Missing/nonfinite plotting observations were excluded only from this chart."
+      ],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 18,
+        "sample_size": 18
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "connectgaps": false,
+            "hovertemplate": "%{x}<br>%{y}<extra></extra>",
+            "mode": "lines+markers",
+            "x": [
+              "2025-01-03T00:00:00",
+              "2025-01-04T00:00:00",
+              "2025-01-05T00:00:00",
+              "2025-01-06T00:00:00",
+              "2025-01-07T00:00:00",
+              "2025-01-08T00:00:00",
+              "2025-01-09T00:00:00",
+              "2025-01-10T00:00:00",
+              "2025-01-11T00:00:00",
+              "2025-01-12T00:00:00",
+              "2025-01-13T00:00:00",
+              "2025-01-14T00:00:00",
+              "2025-01-15T00:00:00",
+              "2025-01-16T00:00:00",
+              "2025-01-17T00:00:00",
+              "2025-01-18T00:00:00",
+              "2025-01-19T00:00:00",
+              "2025-01-20T00:00:00"
+            ],
+            "y": [
+              2.0,
+              3.0,
+              4.0,
+              5.0,
+              6.0,
+              7.0,
+              8.0,
+              9.0,
+              10.0,
+              11.0,
+              12.0,
+              13.0,
+              14.0,
+              15.0,
+              16.0,
+              17.0,
+              18.0,
+              19.0
+            ],
+            "type": "scatter"
+          }
+        ],
+        "layout": {
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "line: date / amount"
+          },
+          "xaxis": {
+            "title": {
+              "text": "date"
+            }
+          },
+          "yaxis": {
+            "title": {
+              "text": "amount"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "generated_chart_count": 9,
+  "omitted_charts": [
+    {
+      "chart_type": null,
+      "data_columns": [
+        "customer_id"
+      ],
+      "reason": "identifier_excluded"
+    },
+    {
+      "chart_type": null,
+      "data_columns": [
+        "notes"
+      ],
+      "reason": "unsupported_semantic_type"
+    }
+  ],
+  "omitted_chart_count": 2,
+  "omitted_details_truncated": 0,
+  "configuration": {
+    "max_total_charts": 30,
+    "max_numeric_distribution_charts": 10,
+    "max_categorical_charts": 10,
+    "max_scatter_charts": 10,
+    "max_datetime_charts": 10,
+    "max_missingness_columns": 30,
+    "top_n_categories": 10,
+    "max_categories": 20,
+    "max_label_length": 64,
+    "strong_correlation_threshold": 0.7,
+    "max_scatter_points": 5000,
+    "min_histogram_bins": 5,
+    "max_histogram_bins": 50,
+    "max_line_points": 5000,
+    "max_numeric_measures_per_datetime": 5,
+    "max_omitted_charts": 100,
+    "minimum_observations": 3,
+    "maximum_missing_percentage": 80.0,
+    "near_unique_ratio": 0.9
+  },
+  "summary": "Generated 9 bounded charts from cleaned data; 2 considered chart items omitted. No cleaning or interpretation was performed."
+}

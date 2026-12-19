@@ -1,0 +1,174 @@
+{
+  "dataset_id": "138d3407-5309-447d-b363-d1e1991f3f85",
+  "analysis_version": "phase6-v1",
+  "source": "cleaned",
+  "options": {
+    "top_n_categories": 10,
+    "max_correlation_columns": 100,
+    "minimum_correlation_pairs": 3,
+    "strong_correlation_threshold": 0.7,
+    "symmetric_skewness_threshold": 0.5,
+    "dominant_category_percentage": 80.0
+  },
+  "row_count": 3,
+  "column_count": 2,
+  "feature_types": {
+    "numeric": [
+      "value"
+    ],
+    "categorical": [
+      "city"
+    ],
+    "boolean": [],
+    "datetime": [],
+    "datetime_candidate": [],
+    "text": [],
+    "identifier": [],
+    "unknown": []
+  },
+  "feature_type_counts": {
+    "numeric": 1,
+    "categorical": 1,
+    "boolean": 0,
+    "datetime": 0,
+    "datetime_candidate": 0,
+    "text": 0,
+    "identifier": 0,
+    "unknown": 0
+  },
+  "numeric_analysis": [
+    {
+      "column_name": "value",
+      "missing_count": 0,
+      "statistics": {
+        "count": 3,
+        "finite_count": 3,
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 0,
+        "unrepresentable_count": 0,
+        "mean": 15.0,
+        "median": 15.0,
+        "std": 5.0,
+        "min": 10.0,
+        "max": 20.0,
+        "q1": 12.5,
+        "q3": 17.5,
+        "iqr": 5.0,
+        "skewness": 0.0,
+        "unavailable_metrics": [],
+        "outliers": {
+          "method": "iqr",
+          "multiplier": 1.5,
+          "status": "insufficient_data",
+          "finite_count": 3,
+          "lower_fence": null,
+          "upper_fence": null,
+          "count": null,
+          "percentage": null
+        }
+      },
+      "distribution_shape": "approximately_symmetric",
+      "distribution_basis": "Skewness heuristic only; no normality test was performed.",
+      "quantiles": {
+        "p01": 10.1,
+        "p05": 10.5,
+        "p25": 12.5,
+        "p50": 15.0,
+        "p75": 17.5,
+        "p95": 19.5,
+        "p99": 19.9
+      },
+      "zero_count": 0,
+      "negative_count": 0,
+      "positive_count": 3,
+      "unavailable_reason": null
+    }
+  ],
+  "categorical_analysis": [
+    {
+      "column_name": "city",
+      "unique_count": 2,
+      "missing_count": 0,
+      "non_null_count": 3,
+      "top_values": [
+        {
+          "value": "North",
+          "count": 2,
+          "percentage": 66.66666666666667,
+          "value_truncated": false
+        },
+        {
+          "value": "South",
+          "count": 1,
+          "percentage": 33.333333333333336,
+          "value_truncated": false
+        }
+      ],
+      "top_category_percentage": 66.66666666666667,
+      "omitted_category_count": 0
+    }
+  ],
+  "datetime_analysis": [],
+  "text_analysis": [],
+  "missingness": [
+    {
+      "column_name": "city",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column_name": "value",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    }
+  ],
+  "missing_cell_count": 0,
+  "duplicate_row_count": 0,
+  "correlations": {
+    "columns": [
+      "value"
+    ],
+    "method": "pearson",
+    "matrix": [
+      [
+        0.9999999999999998
+      ]
+    ],
+    "pair_counts": [
+      [
+        3
+      ]
+    ],
+    "strong_pairs": [],
+    "excluded_columns": [
+      {
+        "column_name": "city",
+        "reason": "semantic_type:categorical"
+      }
+    ],
+    "minimum_pairs": 3,
+    "unavailable_policy": "Null means insufficient pairwise finite observations or zero variance."
+  },
+  "relationships": [],
+  "grouped_relationships_status": "deferred: numeric Pearson relationships only",
+  "flags": {
+    "has_numeric_data": true,
+    "has_categorical_data": true,
+    "has_datetime_data": false,
+    "has_text_data": false,
+    "has_missing_values": false,
+    "has_strong_correlations": false,
+    "has_high_cardinality_columns": false,
+    "has_potential_identifiers": false
+  },
+  "findings": [],
+  "summary": "Analyzed 3 rows and 2 columns from cleaned data. 1 analytical numeric columns and 0 strong Pearson pairs. Descriptive analysis only; no cleaning or causal inference was performed.",
+  "limitations": [
+    "Only bounded category labels are exposed; no raw text or rows are returned.",
+    "Date-like strings are not converted; only native datetimes receive temporal analysis.",
+    "Infinity is excluded from temporary calculations, not changed in the dataset.",
+    "Pearson uses pairwise finite observations; sample counts may differ by pair.",
+    "Grouped categorical/numeric summaries and entropy are deferred.",
+    "No charts, significance tests, normality tests, or LLM narratives."
+  ]
+}

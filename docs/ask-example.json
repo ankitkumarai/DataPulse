@@ -1,0 +1,63 @@
+{
+  "dataset_id": "95092610-ec13-4042-88e3-acb022e363cd",
+  "question": "What is the average revenue by region?",
+  "status": "success",
+  "answer_type": "table",
+  "summary": "The requested descriptive result is shown with its evidence.",
+  "intent": {
+    "operation": "group_aggregate",
+    "group_by": "region",
+    "measure": "revenue",
+    "aggregation": "mean",
+    "order": "group",
+    "limit": 10
+  },
+  "values": {},
+  "table": {
+    "columns": [
+      "group",
+      "value",
+      "valid_observations"
+    ],
+    "rows": [
+      [
+        "East",
+        509.0,
+        2
+      ],
+      [
+        "West",
+        8.5,
+        18
+      ]
+    ]
+  },
+  "chart": null,
+  "evidence": [
+    {
+      "source": "dataset_computation",
+      "dataset_id": "95092610-ec13-4042-88e3-acb022e363cd",
+      "columns": [
+        "region",
+        "revenue"
+      ],
+      "operation": "group_aggregate",
+      "description": "Explicit bounded group aggregation on original data. Null group keys are excluded; count counts non-null measures; other metrics exclude nonfinite measures. No filters applied.",
+      "valid_observations": 20,
+      "artifact_version": "phase13-v1"
+    }
+  ],
+  "warnings": [
+    "Group differences are descriptive and do not establish causality or significance."
+  ],
+  "clarification_options": [],
+  "error_code": null,
+  "execution_metadata": {
+    "source": "original",
+    "parser": "deterministic",
+    "provider_status": "disabled",
+    "narrative_status": "not_requested",
+    "truncated": false,
+    "ask_version": "phase13-v1"
+  }
+}

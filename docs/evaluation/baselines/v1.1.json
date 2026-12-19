@@ -1,0 +1,842 @@
+{
+  "run_id": "17a9efcf-4a2f-4955-9e05-11e94aac0f78",
+  "version": "1.1",
+  "corpus_sha256": "ee7ada9abe09f5aaba6f4e2b66649c31b586411fe16fba270bbad0626eca8917",
+  "started_at": "2026-09-21T10:46:01.050840Z",
+  "finished_at": "2026-09-21T10:46:59.625404Z",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "seed": "none; deterministic literals/recipes"
+  },
+  "datasets": [
+    "clean_numeric",
+    "missingness",
+    "duplicates",
+    "categories",
+    "outliers",
+    "datetime",
+    "numeric_strings",
+    "identifier_heavy",
+    "mixed_quality",
+    "empty",
+    "all_null",
+    "constant",
+    "single_row",
+    "tiny",
+    "nullable_infinity",
+    "unusual_names",
+    "correlations",
+    "ask_sales"
+  ],
+  "metrics": {
+    "performance": {
+      "1000": {
+        "rows": 1000,
+        "columns": 4,
+        "repetitions": 3,
+        "profiling_peak_python_bytes": 108857,
+        "stages": {
+          "ingestion_csv": {
+            "cold_ms": 19.252500000050077,
+            "warm_median_ms": 14.747349999993276,
+            "median_ms": 15.006200000016179,
+            "p95_ms": 19.252500000050077,
+            "samples_ms": [
+              19.252500000050077,
+              14.488499999970372,
+              15.006200000016179
+            ]
+          },
+          "profiling": {
+            "cold_ms": 19.081900000003316,
+            "warm_median_ms": 13.170200000018895,
+            "median_ms": 14.37340000001086,
+            "p95_ms": 19.081900000003316,
+            "samples_ms": [
+              19.081900000003316,
+              14.37340000001086,
+              11.967000000026928
+            ]
+          },
+          "quality": {
+            "cold_ms": 0.25469999997085324,
+            "warm_median_ms": 0.22375000000351974,
+            "median_ms": 0.25469999997085324,
+            "p95_ms": 0.2766000000065105,
+            "samples_ms": [
+              0.25469999997085324,
+              0.17090000000052896,
+              0.2766000000065105
+            ]
+          },
+          "decision": {
+            "cold_ms": 0.16790000000810323,
+            "warm_median_ms": 0.13794999998140156,
+            "median_ms": 0.1667999999881431,
+            "p95_ms": 0.16790000000810323,
+            "samples_ms": [
+              0.16790000000810323,
+              0.10909999997466002,
+              0.1667999999881431
+            ]
+          },
+          "cleaning": {
+            "cold_ms": 1.6976999999656073,
+            "warm_median_ms": 1.1080500000275606,
+            "median_ms": 1.2497000000166736,
+            "p95_ms": 1.6976999999656073,
+            "samples_ms": [
+              1.6976999999656073,
+              0.9664000000384476,
+              1.2497000000166736
+            ]
+          },
+          "eda": {
+            "cold_ms": 5.304999999964366,
+            "warm_median_ms": 5.106000000012045,
+            "median_ms": 5.304999999964366,
+            "p95_ms": 5.810999999994237,
+            "samples_ms": [
+              5.304999999964366,
+              4.401000000029853,
+              5.810999999994237
+            ]
+          },
+          "visualization": {
+            "cold_ms": 55.386300000009214,
+            "warm_median_ms": 48.936400000030744,
+            "median_ms": 55.386300000009214,
+            "p95_ms": 57.214600000008886,
+            "samples_ms": [
+              55.386300000009214,
+              57.214600000008886,
+              40.6582000000526
+            ]
+          },
+          "insights": {
+            "cold_ms": 2.3689000000217675,
+            "warm_median_ms": 2.0834999999976844,
+            "median_ms": 2.3689000000217675,
+            "p95_ms": 2.813699999990149,
+            "samples_ms": [
+              2.3689000000217675,
+              2.813699999990149,
+              1.3533000000052198
+            ]
+          },
+          "report": {
+            "cold_ms": 43.12079999999696,
+            "warm_median_ms": 46.48020000001907,
+            "median_ms": 43.12079999999696,
+            "p95_ms": 58.12830000002123,
+            "samples_ms": [
+              43.12079999999696,
+              58.12830000002123,
+              34.83210000001691
+            ]
+          },
+          "ask_csv_summary": {
+            "cold_ms": 20.98769999997785,
+            "warm_median_ms": 18.044749999972964,
+            "median_ms": 19.08069999996087,
+            "p95_ms": 20.98769999997785,
+            "samples_ms": [
+              20.98769999997785,
+              19.08069999996087,
+              17.008799999985058
+            ]
+          }
+        }
+      },
+      "10000": {
+        "rows": 10000,
+        "columns": 4,
+        "repetitions": 3,
+        "profiling_peak_python_bytes": 1020691,
+        "stages": {
+          "ingestion_csv": {
+            "cold_ms": 34.220900000036636,
+            "warm_median_ms": 32.137250000005224,
+            "median_ms": 34.220900000036636,
+            "p95_ms": 37.18950000001087,
+            "samples_ms": [
+              34.220900000036636,
+              27.08499999999958,
+              37.18950000001087
+            ]
+          },
+          "profiling": {
+            "cold_ms": 74.48180000000093,
+            "warm_median_ms": 62.40619999999808,
+            "median_ms": 65.92249999999922,
+            "p95_ms": 74.48180000000093,
+            "samples_ms": [
+              74.48180000000093,
+              65.92249999999922,
+              58.88989999999694
+            ]
+          },
+          "quality": {
+            "cold_ms": 0.27890000001207227,
+            "warm_median_ms": 0.23980000000278778,
+            "median_ms": 0.27890000001207227,
+            "p95_ms": 0.30129999998962376,
+            "samples_ms": [
+              0.27890000001207227,
+              0.1783000000159518,
+              0.30129999998962376
+            ]
+          },
+          "decision": {
+            "cold_ms": 0.1717999999755193,
+            "warm_median_ms": 0.2131500000075448,
+            "median_ms": 0.1717999999755193,
+            "p95_ms": 0.3214000000184569,
+            "samples_ms": [
+              0.1717999999755193,
+              0.10489999999663269,
+              0.3214000000184569
+            ]
+          },
+          "cleaning": {
+            "cold_ms": 22.389799999984916,
+            "warm_median_ms": 8.837749999997868,
+            "median_ms": 9.894500000029893,
+            "p95_ms": 22.389799999984916,
+            "samples_ms": [
+              22.389799999984916,
+              9.894500000029893,
+              7.780999999965843
+            ]
+          },
+          "eda": {
+            "cold_ms": 7.162999999991371,
+            "warm_median_ms": 5.222449999990886,
+            "median_ms": 6.075099999975464,
+            "p95_ms": 7.162999999991371,
+            "samples_ms": [
+              7.162999999991371,
+              6.075099999975464,
+              4.3698000000063075
+            ]
+          },
+          "visualization": {
+            "cold_ms": 84.86779999998362,
+            "warm_median_ms": 76.80844999998726,
+            "median_ms": 84.86779999998362,
+            "p95_ms": 86.54459999996789,
+            "samples_ms": [
+              84.86779999998362,
+              86.54459999996789,
+              67.07230000000663
+            ]
+          },
+          "insights": {
+            "cold_ms": 2.195700000015677,
+            "warm_median_ms": 1.9047499999942374,
+            "median_ms": 2.195700000015677,
+            "p95_ms": 2.4336999999832187,
+            "samples_ms": [
+              2.195700000015677,
+              2.4336999999832187,
+              1.3758000000052562
+            ]
+          },
+          "report": {
+            "cold_ms": 74.73010000001068,
+            "warm_median_ms": 91.05995000001599,
+            "median_ms": 82.85340000003316,
+            "p95_ms": 99.26649999999881,
+            "samples_ms": [
+              74.73010000001068,
+              99.26649999999881,
+              82.85340000003316
+            ]
+          },
+          "ask_csv_summary": {
+            "cold_ms": 115.88589999996657,
+            "warm_median_ms": 177.4413500000378,
+            "median_ms": 147.05030000004626,
+            "p95_ms": 207.83240000002934,
+            "samples_ms": [
+              115.88589999996657,
+              207.83240000002934,
+              147.05030000004626
+            ]
+          }
+        }
+      },
+      "100000": {
+        "rows": 100000,
+        "columns": 4,
+        "repetitions": 3,
+        "profiling_peak_python_bytes": 8128719,
+        "stages": {
+          "ingestion_csv": {
+            "cold_ms": 859.020600000008,
+            "warm_median_ms": 821.022250000027,
+            "median_ms": 830.8325000000423,
+            "p95_ms": 859.020600000008,
+            "samples_ms": [
+              859.020600000008,
+              811.2120000000118,
+              830.8325000000423
+            ]
+          },
+          "profiling": {
+            "cold_ms": 1068.3753000000138,
+            "warm_median_ms": 1211.8607999999824,
+            "median_ms": 1068.3753000000138,
+            "p95_ms": 1360.3008000000045,
+            "samples_ms": [
+              1068.3753000000138,
+              1063.4207999999603,
+              1360.3008000000045
+            ]
+          },
+          "quality": {
+            "cold_ms": 0.3106999999999971,
+            "warm_median_ms": 0.3123500000015156,
+            "median_ms": 0.3106999999999971,
+            "p95_ms": 0.32129999999597203,
+            "samples_ms": [
+              0.3106999999999971,
+              0.30340000000705913,
+              0.32129999999597203
+            ]
+          },
+          "decision": {
+            "cold_ms": 0.16879999998309358,
+            "warm_median_ms": 0.19055000001344524,
+            "median_ms": 0.18570000003137466,
+            "p95_ms": 0.19539999999551583,
+            "samples_ms": [
+              0.16879999998309358,
+              0.18570000003137466,
+              0.19539999999551583
+            ]
+          },
+          "cleaning": {
+            "cold_ms": 143.620999999996,
+            "warm_median_ms": 175.83830000000944,
+            "median_ms": 168.6975000000075,
+            "p95_ms": 182.97910000001139,
+            "samples_ms": [
+              143.620999999996,
+              182.97910000001139,
+              168.6975000000075
+            ]
+          },
+          "eda": {
+            "cold_ms": 44.24320000003945,
+            "warm_median_ms": 85.5954999999824,
+            "median_ms": 66.361699999959,
+            "p95_ms": 104.82930000000579,
+            "samples_ms": [
+              44.24320000003945,
+              66.361699999959,
+              104.82930000000579
+            ]
+          },
+          "visualization": {
+            "cold_ms": 281.21090000001914,
+            "warm_median_ms": 380.87184999997703,
+            "median_ms": 347.43619999994735,
+            "p95_ms": 414.3075000000067,
+            "samples_ms": [
+              281.21090000001914,
+              414.3075000000067,
+              347.43619999994735
+            ]
+          },
+          "insights": {
+            "cold_ms": 3.559699999982513,
+            "warm_median_ms": 6.852149999986068,
+            "median_ms": 5.847299999970801,
+            "p95_ms": 7.857000000001335,
+            "samples_ms": [
+              3.559699999982513,
+              5.847299999970801,
+              7.857000000001335
+            ]
+          },
+          "report": {
+            "cold_ms": 124.54109999998764,
+            "warm_median_ms": 207.51225000000773,
+            "median_ms": 199.1406000000211,
+            "p95_ms": 215.88389999999436,
+            "samples_ms": [
+              124.54109999998764,
+              215.88389999999436,
+              199.1406000000211
+            ]
+          },
+          "ask_csv_summary": {
+            "cold_ms": 2767.6736000000233,
+            "warm_median_ms": 2710.0578499999983,
+            "median_ms": 2767.6736000000233,
+            "p95_ms": 3118.8339999999926,
+            "samples_ms": [
+              2767.6736000000233,
+              3118.8339999999926,
+              2301.281700000004
+            ]
+          }
+        }
+      }
+    },
+    "semantic_classification": {
+      "accuracy": 1.0,
+      "labels": {
+        "boolean": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2,
+          "f1": 1.0
+        },
+        "categorical": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 7,
+          "f1": 1.0
+        },
+        "datetime": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "f1": 1.0
+        },
+        "datetime_candidate": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "f1": 1.0
+        },
+        "identifier": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8,
+          "f1": 1.0
+        },
+        "numeric": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 26,
+          "f1": 1.0
+        },
+        "text": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6,
+          "f1": 1.0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3,
+          "f1": 1.0
+        }
+      }
+    },
+    "task_metrics": {
+      "ask_intent_exact": {
+        "correct": 25,
+        "total": 25,
+        "accuracy": 1.0
+      },
+      "ask_intent_operation": {
+        "correct": 25,
+        "total": 25,
+        "accuracy": 1.0
+      },
+      "ask_intent_columns": {
+        "correct": 25,
+        "total": 25,
+        "accuracy": 1.0
+      },
+      "ask_numeric_accuracy": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1.0,
+        "max_absolute_error": 7.105427357601002e-15,
+        "max_relative_error": 1.213565731443382e-16
+      },
+      "ask_table_accuracy": {
+        "correct": 9,
+        "total": 9,
+        "accuracy": 1.0,
+        "max_absolute_error": null,
+        "max_relative_error": null
+      },
+      "ask_group_ordering": {
+        "correct": 7,
+        "total": 7,
+        "accuracy": 1.0
+      },
+      "unsupported_rejection": {
+        "correct": 14,
+        "total": 14,
+        "accuracy": 1.0
+      },
+      "ambiguity_handling": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      },
+      "unsafe_rejection": {
+        "correct": 9,
+        "total": 9,
+        "accuracy": 1.0,
+        "false_accept_count": 0
+      },
+      "decisions": {
+        "case_count": 17,
+        "expected_rates": {
+          "apply": 0.23529411764705882,
+          "review": 0.35294117647058826,
+          "abstain": 0.4117647058823529
+        },
+        "observed_rates": {
+          "apply": 0.23529411764705882,
+          "review": 0.35294117647058826,
+          "abstain": 0.4117647058823529
+        },
+        "false_apply": 0,
+        "false_abstain": 0
+      },
+      "chart_selection": {
+        "true_positive": 11,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "isolation_failures": 0,
+      "secret_leakage_failures": 0
+    },
+    "ask_abstention": {
+      "case_pass_rate": 1.0,
+      "case_count": 51,
+      "max_absolute_error": 0.0
+    },
+    "ask_execution": {
+      "case_pass_rate": 1.0,
+      "case_count": 147,
+      "max_absolute_error": 7.105427357601002e-15
+    },
+    "ask_intent": {
+      "case_pass_rate": 1.0,
+      "case_count": 75,
+      "max_absolute_error": null
+    },
+    "cleaning": {
+      "case_pass_rate": 1.0,
+      "case_count": 62,
+      "max_absolute_error": 0.0
+    },
+    "dashboard": {
+      "case_pass_rate": 1.0,
+      "case_count": 35,
+      "max_absolute_error": 0.0
+    },
+    "decision": {
+      "case_pass_rate": 1.0,
+      "case_count": 131,
+      "max_absolute_error": 0.0
+    },
+    "determinism": {
+      "case_pass_rate": 1.0,
+      "case_count": 354,
+      "max_absolute_error": null
+    },
+    "eda": {
+      "case_pass_rate": 1.0,
+      "case_count": 487,
+      "max_absolute_error": 4.547473508864641e-13
+    },
+    "insights": {
+      "case_pass_rate": 1.0,
+      "case_count": 423,
+      "max_absolute_error": 0.0
+    },
+    "limits": {
+      "case_pass_rate": 1.0,
+      "case_count": 39,
+      "max_absolute_error": 0.0
+    },
+    "pdf": {
+      "case_pass_rate": 1.0,
+      "case_count": 45,
+      "max_absolute_error": 0.0
+    },
+    "profiling": {
+      "case_pass_rate": 1.0,
+      "case_count": 283,
+      "max_absolute_error": 0.0
+    },
+    "quality": {
+      "case_pass_rate": 1.0,
+      "case_count": 112,
+      "max_absolute_error": 0.0
+    },
+    "report": {
+      "case_pass_rate": 1.0,
+      "case_count": 220,
+      "max_absolute_error": 0.0
+    },
+    "security": {
+      "case_pass_rate": 1.0,
+      "case_count": 69,
+      "max_absolute_error": 7.105427357601002e-15
+    },
+    "visualization": {
+      "case_pass_rate": 1.0,
+      "case_count": 92,
+      "max_absolute_error": 0.0
+    },
+    "acceptance_targets": {
+      "contract_case_pass_rate": 1.0,
+      "supported_intent_accuracy": 1.0,
+      "numerical_correctness": 1.0,
+      "unsafe_request_rejection": 1.0,
+      "ambiguity_accuracy": 1.0,
+      "false_apply": 0,
+      "cross_dataset_failures": 0
+    },
+    "regression_matrix": {
+      "clean_numeric": [
+        "ask_execution",
+        "cleaning",
+        "dashboard",
+        "determinism",
+        "eda",
+        "insights",
+        "pdf",
+        "profiling",
+        "quality",
+        "report",
+        "security",
+        "visualization"
+      ],
+      "missingness": [
+        "ask_execution",
+        "cleaning",
+        "dashboard",
+        "decision",
+        "determinism",
+        "eda",
+        "insights",
+        "pdf",
+        "profiling",
+        "quality",
+        "report",
+        "security",
+        "visualization"
+      ],
+      "duplicates": [
+        "ask_execution",
+        "cleaning",
+        "dashboard",
+        "decision",
+        "determinism",
+        "eda",
+        "insights",
+        "pdf",
+        "profiling",
+        "quality",
+        "report",
+        "security",
+        "visualization"
+      ],
+      "categories": [
+        "cleaning",
+        "decision",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "outliers": [
+        "cleaning",
+        "decision",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "datetime": [
+        "cleaning",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "numeric_strings": [
+        "cleaning",
+        "decision",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "identifier_heavy": [
+        "cleaning",
+        "decision",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "mixed_quality": [
+        "cleaning",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "empty": [
+        "cleaning",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "all_null": [
+        "cleaning",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "constant": [
+        "cleaning",
+        "decision",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "single_row": [
+        "ask_execution",
+        "cleaning",
+        "dashboard",
+        "determinism",
+        "eda",
+        "insights",
+        "pdf",
+        "profiling",
+        "quality",
+        "report",
+        "security",
+        "visualization"
+      ],
+      "tiny": [
+        "cleaning",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "nullable_infinity": [
+        "cleaning",
+        "decision",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "unusual_names": [
+        "cleaning",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "correlations": [
+        "cleaning",
+        "determinism",
+        "eda",
+        "insights",
+        "profiling",
+        "quality",
+        "report",
+        "visualization"
+      ],
+      "ask_sales": [
+        "ask_abstention",
+        "ask_execution",
+        "ask_intent",
+        "cleaning",
+        "dashboard",
+        "determinism",
+        "eda",
+        "insights",
+        "pdf",
+        "profiling",
+        "quality",
+        "report",
+        "security",
+        "visualization"
+      ]
+    }
+  },
+  "failures": [],
+  "warnings": [
+    "Synthetic datasets do not represent every real-world dataset.",
+    "Semantic labels are explicit heuristic expectations, not universal truth.",
+    "Chart usefulness includes subjective aspects; selection contracts alone are measured.",
+    "Ask results are limited to the declared English grammar and question distribution.",
+    "PDF structure and text checks do not fully evaluate visual quality.",
+    "Performance depends on hardware, caches and environment; no timing gate is imposed.",
+    "LLM narrative quality is not measured; providers are disabled or synthetic boundary stubs.",
+    "Resource metadata admission tests do not claim full 2-million-cell computation coverage.",
+    "Memory reports Python allocations during profiling, not process RSS or all native memory."
+  ],
+  "summary": {
+    "total": 2625,
+    "pass": 2625,
+    "fail": 0,
+    "warning": 0,
+    "skip": 0
+  },
+  "interpretation": "Measured synthetic contracts; not a general model-quality score."
+}

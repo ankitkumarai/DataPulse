@@ -1,0 +1,102 @@
+{
+  "evaluation_version": "1.1",
+  "cases": [
+    {
+      "name": "explicit_trim_impute_dedupe",
+      "input": {
+        "value": {
+          "values": [
+            1,
+            null,
+            3,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "region": {
+          "values": [
+            " A ",
+            "B",
+            "C",
+            "C"
+          ],
+          "dtype": "object"
+        }
+      },
+      "operations": [
+        {
+          "operation_id": "trim",
+          "operation_type": "normalize_whitespace",
+          "column_name": "region",
+          "reason": "Explicit benchmark plan"
+        },
+        {
+          "operation_id": "fill",
+          "operation_type": "impute_numeric",
+          "column_name": "value",
+          "parameters": {
+            "strategy": "median"
+          },
+          "reason": "Explicit benchmark plan"
+        },
+        {
+          "operation_id": "dedupe",
+          "operation_type": "remove_duplicates",
+          "reason": "Explicit benchmark plan"
+        }
+      ],
+      "expected": {
+        "value": {
+          "values": [
+            1,
+            3,
+            3
+          ],
+          "dtype": "object"
+        },
+        "region": {
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "dtype": "object"
+        }
+      },
+      "rows_removed": 1,
+      "dtype_rationale": "Phase 4 imputation uses object storage to preserve exact scalar precision; numeric values are unchanged."
+    },
+    {
+      "name": "explicit_numeric_conversion",
+      "input": {
+        "value": {
+          "values": [
+            "10",
+            "20",
+            "30"
+          ],
+          "dtype": "object"
+        }
+      },
+      "operations": [
+        {
+          "operation_id": "convert",
+          "operation_type": "convert_numeric_like",
+          "column_name": "value",
+          "reason": "Explicit benchmark plan"
+        }
+      ],
+      "expected": {
+        "value": {
+          "values": [
+            10,
+            20,
+            30
+          ],
+          "dtype": "Int64"
+        }
+      },
+      "rows_removed": 0
+    }
+  ]
+}

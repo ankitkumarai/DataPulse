@@ -1,0 +1,490 @@
+{
+  "dataset_id": "00000000-0000-0000-0000-00000000007b",
+  "source": "supplied",
+  "row_count": 20,
+  "column_count": 7,
+  "insights": [
+    {
+      "insight_id": "missingness:0cf2f9b6b98a1349af31633bdbb7a22a8ec4c49ddf2614b92d0e409b41f2f5b3",
+      "insight_type": "missingness",
+      "severity": "important",
+      "title": "Missingness",
+      "summary": "The column has 50.0% missing values (10 observations).",
+      "detailed_explanation": "The column has 50.0% missing values (10 observations). Analyses requiring complete observations may be affected. The cause is unknown.",
+      "columns": [
+        "missing"
+      ],
+      "evidence": {
+        "metric": "missing_percentage",
+        "value": 50.0,
+        "missing_count": 10,
+        "threshold": 20.0
+      },
+      "source": "eda.missingness",
+      "evidence_strength": "direct",
+      "warnings": [
+        "Analyses requiring complete observations may be affected. The cause is unknown."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "outlier:8d0bcf23335aea03482d8d729721d28605c3e1917c87d081069362edc6a7a23e",
+      "insight_type": "outlier",
+      "severity": "warning",
+      "title": "Outlier",
+      "summary": "There are 1 finite observations beyond the IQR-based bounds.",
+      "detailed_explanation": "There are 1 finite observations beyond the IQR-based bounds. These observations may be legitimate; they are not confirmed errors.",
+      "columns": [
+        "amount"
+      ],
+      "evidence": {
+        "metric": "iqr_outlier_count",
+        "value": 1,
+        "percentage": 5.0,
+        "finite_count": 20,
+        "lower_fence": -9.500000000000004,
+        "upper_fence": 28.500000000000004,
+        "multiplier": 1.5,
+        "method": "iqr"
+      },
+      "source": "eda.numeric_analysis.outliers",
+      "evidence_strength": "direct",
+      "warnings": [
+        "These observations may be legitimate; they are not confirmed errors."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "outlier:b64522f5af8ed808e68b297e8938a9d62cf4377707814481c365cf55df9a6e9f",
+      "insight_type": "outlier",
+      "severity": "warning",
+      "title": "Outlier",
+      "summary": "There are 1 finite observations beyond the IQR-based bounds.",
+      "detailed_explanation": "There are 1 finite observations beyond the IQR-based bounds. These observations may be legitimate; they are not confirmed errors.",
+      "columns": [
+        "profit"
+      ],
+      "evidence": {
+        "metric": "iqr_outlier_count",
+        "value": 1,
+        "percentage": 5.0,
+        "finite_count": 20,
+        "lower_fence": -19.000000000000007,
+        "upper_fence": 57.00000000000001,
+        "multiplier": 1.5,
+        "method": "iqr"
+      },
+      "source": "eda.numeric_analysis.outliers",
+      "evidence_strength": "direct",
+      "warnings": [
+        "These observations may be legitimate; they are not confirmed errors."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "cardinality:ff32f2290c5d475fa5ec690f4c24710e3df7673ab01e3335ffdc48cac052ad6e",
+      "insight_type": "cardinality",
+      "severity": "info",
+      "title": "Cardinality",
+      "summary": "High-cardinality field: 20 distinct non-null values (100.0%).",
+      "detailed_explanation": "High-cardinality field: 20 distinct non-null values (100.0%). This is the profiler's classification; cardinality alone is not a defect.",
+      "columns": [
+        "amount"
+      ],
+      "evidence": {
+        "metric": "unique_percentage",
+        "value": 100.0,
+        "unique_count": 20,
+        "non_null_count": 20,
+        "semantic_type": "numeric",
+        "potential_identifier": false,
+        "high_cardinality": true
+      },
+      "source": "profile.columns",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the profiler's classification; cardinality alone is not a defect."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "cardinality:721124f4fe43ae6a68d5630ee47f54fde325f6113678b1fdf61cf8bb301b53de",
+      "insight_type": "cardinality",
+      "severity": "info",
+      "title": "Cardinality",
+      "summary": "Identifier: 20 distinct non-null values (100.0%).",
+      "detailed_explanation": "Identifier: 20 distinct non-null values (100.0%). This is the profiler's classification; cardinality alone is not a defect.",
+      "columns": [
+        "customer_id"
+      ],
+      "evidence": {
+        "metric": "unique_percentage",
+        "value": 100.0,
+        "unique_count": 20,
+        "non_null_count": 20,
+        "semantic_type": "identifier",
+        "potential_identifier": true,
+        "high_cardinality": true
+      },
+      "source": "profile.columns",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the profiler's classification; cardinality alone is not a defect."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "cardinality:4e75f67eb8fc8cbd7091aafe4cd1be4fa342d63ce95a5a0d7eae6a9c0af43dd9",
+      "insight_type": "cardinality",
+      "severity": "info",
+      "title": "Cardinality",
+      "summary": "High-cardinality field: 20 distinct non-null values (100.0%).",
+      "detailed_explanation": "High-cardinality field: 20 distinct non-null values (100.0%). This is the profiler's classification; cardinality alone is not a defect.",
+      "columns": [
+        "date"
+      ],
+      "evidence": {
+        "metric": "unique_percentage",
+        "value": 100.0,
+        "unique_count": 20,
+        "non_null_count": 20,
+        "semantic_type": "datetime",
+        "potential_identifier": false,
+        "high_cardinality": true
+      },
+      "source": "profile.columns",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the profiler's classification; cardinality alone is not a defect."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "cardinality:9234d7a026cda625719a7bb4751e0717452334880a38e959d83aab430b826ff6",
+      "insight_type": "cardinality",
+      "severity": "info",
+      "title": "Cardinality",
+      "summary": "High-cardinality field: 20 distinct non-null values (100.0%).",
+      "detailed_explanation": "High-cardinality field: 20 distinct non-null values (100.0%). This is the profiler's classification; cardinality alone is not a defect.",
+      "columns": [
+        "profit"
+      ],
+      "evidence": {
+        "metric": "unique_percentage",
+        "value": 100.0,
+        "unique_count": 20,
+        "non_null_count": 20,
+        "semantic_type": "numeric",
+        "potential_identifier": false,
+        "high_cardinality": true
+      },
+      "source": "profile.columns",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the profiler's classification; cardinality alone is not a defect."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "categorical:c18f11715869eba93d05333c12ef46caebfd5d636e44a22a998130c6f4a10d9c",
+      "insight_type": "categorical",
+      "severity": "info",
+      "title": "Categorical",
+      "summary": "The largest category represents 90.0% of non-null observations.",
+      "detailed_explanation": "The largest category represents 90.0% of non-null observations. The observed concentration does not establish business meaning or its cause.",
+      "columns": [
+        "category"
+      ],
+      "evidence": {
+        "metric": "top_category_percentage",
+        "value": 90.0,
+        "unique_count": 2,
+        "non_null_count": 20,
+        "threshold": 80
+      },
+      "source": "eda.categorical_analysis",
+      "evidence_strength": "direct",
+      "warnings": [
+        "The observed concentration does not establish business meaning or its cause."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "correlation:062cd07f0cfb96592731e6d0ff5f7f67ec5c73abe75e11857accd26bd03d3a4b",
+      "insight_type": "correlation",
+      "severity": "info",
+      "title": "Correlation",
+      "summary": "The columns have a strong Pearson correlation (r = 1.0).",
+      "detailed_explanation": "The columns have a strong Pearson correlation (r = 1.0). This describes association and does not establish causation.",
+      "columns": [
+        "amount",
+        "profit"
+      ],
+      "evidence": {
+        "metric": "pearson_correlation",
+        "value": 1.0,
+        "absolute_correlation": 1.0,
+        "method": "pearson",
+        "pair_count": 20,
+        "threshold": 0.7
+      },
+      "source": "eda.correlations.strong_pairs",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This describes association and does not establish causation."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "data_quality:a9ac481bc2c8965d7cb9cb5b308d11ae8172c58cdc2d6bb94fd5be58dcfcd8d5",
+      "insight_type": "data_quality",
+      "severity": "info",
+      "title": "Data quality",
+      "summary": "The existing completeness quality score is 92.86/100.",
+      "detailed_explanation": "The existing completeness quality score is 92.86/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+      "columns": [],
+      "evidence": {
+        "metric": "dimension_score",
+        "dimension": "completeness",
+        "value": 92.86,
+        "status": "excellent",
+        "issue_count": 1
+      },
+      "source": "quality.dimensions",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "data_quality:eafec16fd972fd0730414c29f382d026b64c8535c3046aa3f35d7a6060351262",
+      "insight_type": "data_quality",
+      "severity": "info",
+      "title": "Data quality",
+      "summary": "The existing consistency quality score is 100.0/100.",
+      "detailed_explanation": "The existing consistency quality score is 100.0/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+      "columns": [],
+      "evidence": {
+        "metric": "dimension_score",
+        "dimension": "consistency",
+        "value": 100.0,
+        "status": "excellent",
+        "issue_count": 4
+      },
+      "source": "quality.dimensions",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "data_quality:eecd9b70816af1ed11fe6e7c1ec8b05e4446180111f54d5df4b040b6cef4adee",
+      "insight_type": "data_quality",
+      "severity": "info",
+      "title": "Data quality",
+      "summary": "The existing outlier_health quality score is 96.0/100.",
+      "detailed_explanation": "The existing outlier_health quality score is 96.0/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+      "columns": [],
+      "evidence": {
+        "metric": "dimension_score",
+        "dimension": "outlier_health",
+        "value": 96.0,
+        "status": "excellent",
+        "issue_count": 2
+      },
+      "source": "quality.dimensions",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "data_quality:9f58fcac48825597485512a5a5e5635ad2d101518506038c7a3062018f50c054",
+      "insight_type": "data_quality",
+      "severity": "info",
+      "title": "Data quality",
+      "summary": "The existing uniqueness quality score is 100.0/100.",
+      "detailed_explanation": "The existing uniqueness quality score is 100.0/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+      "columns": [],
+      "evidence": {
+        "metric": "dimension_score",
+        "dimension": "uniqueness",
+        "value": 100.0,
+        "status": "excellent",
+        "issue_count": 1
+      },
+      "source": "quality.dimensions",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "data_quality:73ddce7a889397be1c218ea554578e2a1da5eb1b47c0262d76a09e0b14594e39",
+      "insight_type": "data_quality",
+      "severity": "info",
+      "title": "Data quality",
+      "summary": "The existing validity quality score is 100.0/100.",
+      "detailed_explanation": "The existing validity quality score is 100.0/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+      "columns": [],
+      "evidence": {
+        "metric": "dimension_score",
+        "dimension": "validity",
+        "value": 100.0,
+        "status": "excellent",
+        "issue_count": 0
+      },
+      "source": "quality.dimensions",
+      "evidence_strength": "direct",
+      "warnings": [
+        "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "distribution:9723acaa32da4999dd386bc6bc7b94deb36c2b9e422ae4809e038c4f16dd74b1",
+      "insight_type": "distribution",
+      "severity": "info",
+      "title": "Distribution",
+      "summary": "The observed distribution is classified as right_skewed.",
+      "detailed_explanation": "The observed distribution is classified as right_skewed. This EDA descriptor does not establish normality or statistical significance.",
+      "columns": [
+        "amount"
+      ],
+      "evidence": {
+        "metric": "distribution_shape",
+        "value": "right_skewed",
+        "skewness": 4.467585765299951,
+        "finite_count": 20,
+        "threshold": 0.5
+      },
+      "source": "eda.numeric_analysis",
+      "evidence_strength": "derived",
+      "warnings": [
+        "This EDA descriptor does not establish normality or statistical significance."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "distribution:bd850835f5377b8ab47ac5e15b6b4a801afe8823e748c2e22c1ced05b64de43e",
+      "insight_type": "distribution",
+      "severity": "info",
+      "title": "Distribution",
+      "summary": "The observed distribution is classified as approximately_symmetric.",
+      "detailed_explanation": "The observed distribution is classified as approximately_symmetric. This EDA descriptor does not establish normality or statistical significance.",
+      "columns": [
+        "missing"
+      ],
+      "evidence": {
+        "metric": "distribution_shape",
+        "value": "approximately_symmetric",
+        "skewness": -1.0125771241400219e-16,
+        "finite_count": 10,
+        "threshold": 0.5
+      },
+      "source": "eda.numeric_analysis",
+      "evidence_strength": "derived",
+      "warnings": [
+        "This EDA descriptor does not establish normality or statistical significance."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "distribution:de0403a532672d98448aea1150fd1f617194ee9f46c14b8119364ce26d84bd6a",
+      "insight_type": "distribution",
+      "severity": "info",
+      "title": "Distribution",
+      "summary": "The observed distribution is classified as right_skewed.",
+      "detailed_explanation": "The observed distribution is classified as right_skewed. This EDA descriptor does not establish normality or statistical significance.",
+      "columns": [
+        "profit"
+      ],
+      "evidence": {
+        "metric": "distribution_shape",
+        "value": "right_skewed",
+        "skewness": 4.467585765299951,
+        "finite_count": 20,
+        "threshold": 0.5
+      },
+      "source": "eda.numeric_analysis",
+      "evidence_strength": "derived",
+      "warnings": [
+        "This EDA descriptor does not establish normality or statistical significance."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    },
+    {
+      "insight_id": "temporal:44c38ff43f2b28774d07d8c6aca90e5e287c486abe07796a51e71071bf11d863",
+      "insight_type": "temporal",
+      "severity": "info",
+      "title": "Temporal",
+      "summary": "Native datetime observations cover 1641600.0 seconds.",
+      "detailed_explanation": "Native datetime observations cover 1641600.0 seconds. Coverage alone does not establish a trend, seasonality, or future behavior.",
+      "columns": [
+        "date"
+      ],
+      "evidence": {
+        "metric": "date_range_seconds",
+        "value": 1641600.0,
+        "minimum_datetime": "2025-01-01T00:00:00",
+        "maximum_datetime": "2025-01-20T00:00:00",
+        "count": 20
+      },
+      "source": "eda.datetime_analysis",
+      "evidence_strength": "direct",
+      "warnings": [
+        "Coverage alone does not establish a trend, seasonality, or future behavior."
+      ],
+      "visualization_ids": [],
+      "llm_generated": false
+    }
+  ],
+  "summary": "18 evidence-grounded descriptive insights; no data was changed.",
+  "configuration": {
+    "max_total": 30,
+    "max_missingness": 10,
+    "max_distribution": 10,
+    "max_outlier": 10,
+    "max_correlation": 10,
+    "max_categorical": 10,
+    "max_temporal": 10,
+    "max_quality": 10,
+    "max_cardinality": 10,
+    "llm_enabled": false,
+    "llm_model": "",
+    "llm_timeout_seconds": 30.0,
+    "llm_max_evidence_items": 30,
+    "llm_max_output_tokens": 4096
+  },
+  "generation_metadata": {
+    "version": "phase8-v1",
+    "llm_status": "disabled",
+    "llm_overlay_count": 0,
+    "llm_deferred_count": 0
+  },
+  "warnings": [],
+  "generated_insight_count": 18,
+  "omitted_insight_count": 0,
+  "omitted_by_type": {}
+}

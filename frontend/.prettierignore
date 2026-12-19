@@ -1,0 +1,10 @@
+node_modules
+.next
+.npm-cache
+.browser-artifacts
+test-results
+playwright-report
+types/api.generated.ts
+types/openapi.json
+package-lock.json
+next-env.d.ts

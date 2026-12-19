@@ -1,0 +1,331 @@
+{
+  "evaluation_version": "1.0",
+  "numeric_tolerance": 1e-09,
+  "decisions": [
+    {
+      "dataset": "duplicates",
+      "column": null,
+      "rule": "duplicates",
+      "operation": "remove_duplicates",
+      "decision": "apply",
+      "priority": 10,
+      "reason_contains": "below 5%",
+      "evidence": {
+        "duplicate_row_count": 4
+      }
+    },
+    {
+      "dataset": "missingness",
+      "column": "age",
+      "rule": "missing",
+      "operation": "impute_numeric",
+      "decision": "apply",
+      "priority": 30,
+      "reason_contains": "Low missingness",
+      "evidence": {
+        "missing_count": 1
+      }
+    },
+    {
+      "dataset": "missingness",
+      "column": "income",
+      "rule": "missing",
+      "operation": "impute_numeric",
+      "decision": "review",
+      "priority": 30,
+      "reason_contains": "review",
+      "evidence": {
+        "missing_count": 30
+      }
+    },
+    {
+      "dataset": "missingness",
+      "column": "region",
+      "rule": "missing",
+      "operation": "impute_categorical",
+      "decision": "abstain",
+      "priority": 30,
+      "reason_contains": "50%",
+      "evidence": {
+        "missing_percentage": 60.0
+      }
+    },
+    {
+      "dataset": "missingness",
+      "column": "description",
+      "rule": "all_null",
+      "operation": "drop_all_null_columns",
+      "decision": "review",
+      "priority": 50,
+      "reason_contains": "schema",
+      "evidence": {
+        "missing_percentage": 100.0
+      }
+    },
+    {
+      "dataset": "missingness",
+      "column": "description",
+      "rule": "undefined_imputation",
+      "operation": null,
+      "decision": "abstain",
+      "priority": 30,
+      "reason_contains": "inventing",
+      "evidence": {
+        "non_null_count": 0
+      }
+    },
+    {
+      "dataset": "constant",
+      "column": "value",
+      "rule": "constant",
+      "operation": "drop_constant_columns",
+      "decision": "review",
+      "priority": 50,
+      "reason_contains": "review",
+      "evidence": {
+        "unique_count": 1
+      }
+    },
+    {
+      "dataset": "identifier_heavy",
+      "column": "record_id",
+      "rule": "identifier",
+      "operation": null,
+      "decision": "abstain",
+      "priority": 0,
+      "reason_contains": "identifier",
+      "evidence": {}
+    },
+    {
+      "dataset": "identifier_heavy",
+      "column": "notes",
+      "rule": "cardinality",
+      "operation": null,
+      "decision": "abstain",
+      "priority": 80,
+      "reason_contains": "High cardinality",
+      "evidence": {
+        "unique_count": 30
+      }
+    },
+    {
+      "dataset": "numeric_strings",
+      "column": "amount",
+      "rule": "numeric_like",
+      "operation": "convert_numeric_like",
+      "decision": "review",
+      "priority": 50,
+      "reason_contains": "remain text",
+      "evidence": {
+        "numeric_like": true
+      }
+    },
+    {
+      "dataset": "numeric_strings",
+      "column": "date",
+      "rule": "datetime",
+      "operation": "convert_datetime",
+      "decision": "review",
+      "priority": 50,
+      "reason_contains": "timezone",
+      "evidence": {
+        "semantic_type": "datetime_candidate"
+      }
+    },
+    {
+      "dataset": "nullable_infinity",
+      "column": "value",
+      "rule": "infinity",
+      "operation": "handle_infinity",
+      "decision": "apply",
+      "priority": 20,
+      "reason_contains": "infinities",
+      "evidence": {
+        "positive_infinity_count": 1,
+        "negative_infinity_count": 1
+      }
+    },
+    {
+      "dataset": "nullable_infinity",
+      "column": "mixed",
+      "rule": "unknown",
+      "operation": null,
+      "decision": "abstain",
+      "priority": 0,
+      "reason_contains": "unsupported",
+      "evidence": {
+        "semantic_type": "unknown"
+      }
+    },
+    {
+      "dataset": "categories",
+      "column": "variant",
+      "rule": "whitespace",
+      "operation": "normalize_whitespace",
+      "decision": "apply",
+      "priority": 40,
+      "reason_contains": "trimmed",
+      "evidence": {
+        "outer_whitespace_count": 25
+      }
+    },
+    {
+      "dataset": "categories",
+      "column": "variant",
+      "rule": "fragmentation",
+      "operation": null,
+      "decision": "abstain",
+      "priority": 60,
+      "reason_contains": "equivalence",
+      "evidence": {
+        "observed_non_dominant_count": 40
+      }
+    },
+    {
+      "dataset": "outliers",
+      "column": "amount",
+      "rule": "outliers",
+      "operation": "clip_outliers",
+      "decision": "review",
+      "priority": 70,
+      "reason_contains": "legitimate",
+      "evidence": {
+        "outlier_count": 1
+      }
+    },
+    {
+      "dataset": "outliers",
+      "column": "amount",
+      "rule": "skewness",
+      "operation": null,
+      "decision": "abstain",
+      "priority": 80,
+      "reason_contains": "not dirtiness",
+      "evidence": {}
+    }
+  ],
+  "chart_candidates": {
+    "clean_numeric": [
+      [
+        "histogram",
+        [
+          "age"
+        ]
+      ],
+      [
+        "box",
+        [
+          "age"
+        ]
+      ],
+      [
+        "histogram",
+        [
+          "income"
+        ]
+      ],
+      [
+        "box",
+        [
+          "income"
+        ]
+      ],
+      [
+        "histogram",
+        [
+          "score"
+        ]
+      ],
+      [
+        "box",
+        [
+          "score"
+        ]
+      ],
+      [
+        "scatter",
+        [
+          "age",
+          "income"
+        ]
+      ],
+      [
+        "scatter",
+        [
+          "age",
+          "score"
+        ]
+      ],
+      [
+        "scatter",
+        [
+          "income",
+          "score"
+        ]
+      ]
+    ],
+    "identifier_heavy": [],
+    "tiny": [],
+    "constant": [],
+    "all_null": [
+      [
+        "missingness_bar",
+        [
+          "value"
+        ]
+      ]
+    ]
+  },
+  "quality_missing_boundaries": [
+    [
+      1999,
+      "info"
+    ],
+    [
+      2000,
+      "warning"
+    ],
+    [
+      4999,
+      "warning"
+    ],
+    [
+      5000,
+      "critical"
+    ]
+  ],
+  "cleaning_missing_boundaries": [
+    [
+      4,
+      "apply"
+    ],
+    [
+      5,
+      "review"
+    ],
+    [
+      49,
+      "review"
+    ],
+    [
+      50,
+      "abstain"
+    ]
+  ],
+  "acceptance": {
+    "contract_case_pass_rate": 1.0,
+    "supported_intent_accuracy": 1.0,
+    "numerical_correctness": 1.0,
+    "unsafe_request_rejection": 1.0,
+    "ambiguity_accuracy": 1.0,
+    "false_apply": 0,
+    "cross_dataset_failures": 0
+  },
+  "performance_rows": [
+    1000,
+    10000,
+    100000
+  ],
+  "performance_repetitions": 3,
+  "performance_policy": "Record cold and warm elapsed times, median and nearest-rank p95; no hardware-independent timing gate."
+}

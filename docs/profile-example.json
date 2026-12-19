@@ -1,0 +1,175 @@
+{
+  "dataset_id": "c1edf776-fb82-43fa-b13d-4b9021b020c2",
+  "original_filename": "example.xlsx",
+  "rule_version": "phase2-v1",
+  "options": {
+    "top_n": 5,
+    "category_label_max_length": 64,
+    "categorical_max_unique": 20,
+    "categorical_max_ratio": 0.2,
+    "high_cardinality_min_unique": 20,
+    "high_cardinality_min_ratio": 0.9,
+    "identifier_min_non_null": 3,
+    "identifier_min_unique_ratio": 0.98,
+    "identifier_min_non_null_ratio": 0.95,
+    "text_length_threshold": 80
+  },
+  "row_count": 3,
+  "column_count": 3,
+  "memory_usage_bytes": 510,
+  "columns": [
+    {
+      "column_name": "customer_id",
+      "pandas_dtype": "object",
+      "inferred_dtype": "integer",
+      "semantic_type": "identifier",
+      "inference_reasons": [
+        "high_uniqueness_and_name_or_uuid_with_sufficient_coverage"
+      ],
+      "identifier_signals": [
+        "name",
+        "high_uniqueness",
+        "integer_sequence"
+      ],
+      "numeric_like": false,
+      "row_count": 3,
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "non_null_count": 3,
+      "unique_count": 3,
+      "unique_percentage": 100.0,
+      "is_constant": false,
+      "is_all_null": false,
+      "is_potential_identifier": true,
+      "is_high_cardinality": false,
+      "numeric_statistics": {
+        "count": 3,
+        "finite_count": 3,
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 0,
+        "unrepresentable_count": 0,
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 1.0,
+        "min": 1.0,
+        "max": 3.0,
+        "q1": 1.5,
+        "q3": 2.5,
+        "iqr": 0.9999999999999998,
+        "skewness": 5.620504062164855e-16,
+        "unavailable_metrics": []
+      },
+      "categorical_statistics": null,
+      "text_statistics": null,
+      "datetime_statistics": null
+    },
+    {
+      "column_name": "amount",
+      "pandas_dtype": "object",
+      "inferred_dtype": "integer",
+      "semantic_type": "numeric",
+      "inference_reasons": [
+        "native_numeric_values"
+      ],
+      "identifier_signals": [
+        "high_uniqueness"
+      ],
+      "numeric_like": false,
+      "row_count": 3,
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "non_null_count": 3,
+      "unique_count": 3,
+      "unique_percentage": 100.0,
+      "is_constant": false,
+      "is_all_null": false,
+      "is_potential_identifier": false,
+      "is_high_cardinality": false,
+      "numeric_statistics": {
+        "count": 3,
+        "finite_count": 3,
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 0,
+        "unrepresentable_count": 0,
+        "mean": 20.0,
+        "median": 20.0,
+        "std": 10.000000000000002,
+        "min": 10.0,
+        "max": 30.0,
+        "q1": 15.0,
+        "q3": 24.999999999999996,
+        "iqr": 9.999999999999998,
+        "skewness": 5.620504062164855e-16,
+        "unavailable_metrics": []
+      },
+      "categorical_statistics": null,
+      "text_statistics": null,
+      "datetime_statistics": null
+    },
+    {
+      "column_name": "region",
+      "pandas_dtype": "object",
+      "inferred_dtype": "string",
+      "semantic_type": "categorical",
+      "inference_reasons": [
+        "low_string_cardinality"
+      ],
+      "identifier_signals": [],
+      "numeric_like": false,
+      "row_count": 3,
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "non_null_count": 3,
+      "unique_count": 2,
+      "unique_percentage": 66.66666666666667,
+      "is_constant": false,
+      "is_all_null": false,
+      "is_potential_identifier": false,
+      "is_high_cardinality": false,
+      "numeric_statistics": null,
+      "categorical_statistics": {
+        "top_value": "North",
+        "top_value_count": 2,
+        "top_value_percentage": 66.66666666666667,
+        "top_value_truncated": false,
+        "top_categories": [
+          {
+            "value": "North",
+            "count": 2,
+            "percentage": 66.66666666666667,
+            "value_truncated": false
+          },
+          {
+            "value": "South",
+            "count": 1,
+            "percentage": 33.333333333333336,
+            "value_truncated": false
+          }
+        ]
+      },
+      "text_statistics": null,
+      "datetime_statistics": null
+    }
+  ],
+  "missing_cell_count": 0,
+  "missing_percentage": 0.0,
+  "duplicate_row_count": 0,
+  "duplicate_row_percentage": 0.0,
+  "semantic_type_counts": {
+    "numeric": 1,
+    "categorical": 1,
+    "boolean": 0,
+    "datetime": 0,
+    "datetime_candidate": 0,
+    "text": 0,
+    "identifier": 1,
+    "unknown": 0
+  },
+  "constant_columns": [],
+  "high_cardinality_columns": [],
+  "potential_identifier_columns": [
+    "customer_id"
+  ],
+  "positive_infinity_count": 0,
+  "negative_infinity_count": 0
+}

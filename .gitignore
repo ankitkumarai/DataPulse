@@ -1,0 +1,52 @@
+# Python and local uv environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.uv-cache/
+.uv-python/
+build/
+dist/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Tools, tests, and coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit.xml
+
+# Editors, operating systems, and temporary files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*~
+
+# Local/generated datasets belong in data; retain its documentation.
+/data/*
+!/data/README.md
+
+# Frontend build, dependency, and browser-test artifacts
+node_modules/
+.npm-cache/
+.next/
+*.tsbuildinfo
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.browser-artifacts/
+.matplotlib/
+docs/export-previews/
+.evaluation-results/

@@ -1,0 +1,157 @@
+{
+  "dataset_id": "ce5b14c8-5460-44e4-b38b-7d1ef2f7349c",
+  "source": "original",
+  "visualization_version": "phase7-v1",
+  "row_count": 20,
+  "column_count": 6,
+  "charts": [
+    {
+      "chart_id": "bar:e10e4b88ade4443548f242766358aa1f1a32674298f5f46c452af852ab698b74",
+      "chart_type": "bar",
+      "title": "bar: region",
+      "description": "Bounded category frequencies describe a repeated categorical variable.",
+      "reason": "Bounded category frequencies describe a repeated categorical variable.",
+      "priority": 30,
+      "x_column": "region",
+      "y_column": null,
+      "color_column": null,
+      "aggregation": "eda_top_category_counts",
+      "data_columns": [
+        "region"
+      ],
+      "evidence": {
+        "unique_count": 2,
+        "top_category_percentage": 50.0,
+        "displayed_categories": 2,
+        "total_categories": 2,
+        "displayed_observations": 20,
+        "omitted_observations": 0
+      },
+      "warnings": [],
+      "sampling": {
+        "sampling_applied": false,
+        "sampling_method": "none",
+        "population_size": 20,
+        "sample_size": 20
+      },
+      "plotly_spec": {
+        "data": [
+          {
+            "hovertemplate": "%{text}<br>Count: %{y}<extra></extra>",
+            "text": [
+              "South",
+              " North "
+            ],
+            "x": [
+              "category-0",
+              "category-1"
+            ],
+            "y": [
+              10,
+              10
+            ],
+            "type": "bar"
+          }
+        ],
+        "layout": {
+          "showlegend": false,
+          "template": {
+            "data": {
+              "scatter": [
+                {
+                  "type": "scatter"
+                }
+              ]
+            }
+          },
+          "title": {
+            "text": "bar: region"
+          },
+          "xaxis": {
+            "categoryarray": [
+              "category-0",
+              "category-1"
+            ],
+            "categoryorder": "array",
+            "tickmode": "array",
+            "ticktext": [
+              "South",
+              " North "
+            ],
+            "tickvals": [
+              "category-0",
+              "category-1"
+            ]
+          },
+          "yaxis": {
+            "title": {
+              "text": "Count"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "generated_chart_count": 1,
+  "omitted_charts": [
+    {
+      "chart_type": null,
+      "data_columns": [
+        "customer_id"
+      ],
+      "reason": "identifier_excluded"
+    },
+    {
+      "chart_type": "bar",
+      "data_columns": [
+        "amount"
+      ],
+      "reason": "too_high_cardinality"
+    },
+    {
+      "chart_type": "bar",
+      "data_columns": [
+        "date"
+      ],
+      "reason": "too_high_cardinality"
+    },
+    {
+      "chart_type": null,
+      "data_columns": [
+        "notes"
+      ],
+      "reason": "unsupported_semantic_type"
+    },
+    {
+      "chart_type": null,
+      "data_columns": [
+        "profit"
+      ],
+      "reason": "unsupported_semantic_type"
+    }
+  ],
+  "omitted_chart_count": 5,
+  "omitted_details_truncated": 0,
+  "configuration": {
+    "max_total_charts": 30,
+    "max_numeric_distribution_charts": 10,
+    "max_categorical_charts": 10,
+    "max_scatter_charts": 10,
+    "max_datetime_charts": 10,
+    "max_missingness_columns": 30,
+    "top_n_categories": 10,
+    "max_categories": 20,
+    "max_label_length": 64,
+    "strong_correlation_threshold": 0.7,
+    "max_scatter_points": 5000,
+    "min_histogram_bins": 5,
+    "max_histogram_bins": 50,
+    "max_line_points": 5000,
+    "max_numeric_measures_per_datetime": 5,
+    "max_omitted_charts": 100,
+    "minimum_observations": 3,
+    "maximum_missing_percentage": 80.0,
+    "near_unique_ratio": 0.9
+  },
+  "summary": "Generated 1 bounded charts from original data; 5 considered chart items omitted. No cleaning or interpretation was performed."
+}

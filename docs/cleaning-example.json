@@ -1,0 +1,387 @@
+{
+  "dataset_id": "4fb1005f-200a-4063-a8c8-0e7fbca30a15",
+  "engine_version": "phase4-v1",
+  "persisted": false,
+  "original_row_count": 4,
+  "cleaned_row_count": 3,
+  "original_column_count": 2,
+  "cleaned_column_count": 2,
+  "operations_applied": 5,
+  "rows_removed": 1,
+  "columns_removed": [],
+  "audit_log": [
+    {
+      "operation_id": "step-0",
+      "operation_type": "standardize_missing_values",
+      "column_name": "value",
+      "parameters": {
+        "tokens": [
+          "",
+          "NA",
+          "N/A",
+          "na",
+          "n/a",
+          "NULL",
+          "null",
+          "None",
+          "none"
+        ],
+        "strip": true
+      },
+      "reason": "Explicit integration request",
+      "rows_before": 4,
+      "rows_after": 4,
+      "columns_before": 2,
+      "columns_after": 2,
+      "rows_affected": 2,
+      "cells_changed": 2,
+      "rows_removed": 0,
+      "percentage_removed": 0.0,
+      "columns_affected": [
+        "value"
+      ],
+      "columns_removed": [],
+      "before_missing": 0,
+      "after_missing": 2,
+      "dtype_before": {
+        "value": "object",
+        "city": "object"
+      },
+      "dtype_after": {
+        "value": "object",
+        "city": "object"
+      },
+      "details": {
+        "values_recognized": [
+          ""
+        ]
+      },
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_and_index",
+            "passed": true
+          },
+          {
+            "name": "column_identity_and_order",
+            "passed": true
+          },
+          {
+            "name": "no_new_rows",
+            "passed": true
+          },
+          {
+            "name": "no_unexpected_empty_rows",
+            "passed": true
+          },
+          {
+            "name": "untargeted_values_and_dtypes",
+            "passed": true
+          },
+          {
+            "name": "unchanged_cells_preserved",
+            "passed": true
+          },
+          {
+            "name": "standardization_missingness",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "operation_id": "step-1",
+      "operation_type": "convert_numeric_like",
+      "column_name": "value",
+      "parameters": {
+        "errors": "raise"
+      },
+      "reason": "Explicit integration request",
+      "rows_before": 4,
+      "rows_after": 4,
+      "columns_before": 2,
+      "columns_after": 2,
+      "rows_affected": 2,
+      "cells_changed": 2,
+      "rows_removed": 0,
+      "percentage_removed": 0.0,
+      "columns_affected": [
+        "value"
+      ],
+      "columns_removed": [],
+      "before_missing": 2,
+      "after_missing": 2,
+      "dtype_before": {
+        "value": "object",
+        "city": "object"
+      },
+      "dtype_after": {
+        "value": "Int64",
+        "city": "object"
+      },
+      "details": {
+        "converted_count": 2,
+        "rejected_count": 0,
+        "coerced_to_missing": 0
+      },
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_and_index",
+            "passed": true
+          },
+          {
+            "name": "column_identity_and_order",
+            "passed": true
+          },
+          {
+            "name": "no_new_rows",
+            "passed": true
+          },
+          {
+            "name": "no_unexpected_empty_rows",
+            "passed": true
+          },
+          {
+            "name": "untargeted_values_and_dtypes",
+            "passed": true
+          },
+          {
+            "name": "unchanged_cells_preserved",
+            "passed": true
+          },
+          {
+            "name": "conversion_missingness",
+            "passed": true
+          },
+          {
+            "name": "conversion_dtype",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "operation_id": "step-2",
+      "operation_type": "impute_numeric",
+      "column_name": "value",
+      "parameters": {
+        "strategy": "median"
+      },
+      "reason": "Explicit integration request",
+      "rows_before": 4,
+      "rows_after": 4,
+      "columns_before": 2,
+      "columns_after": 2,
+      "rows_affected": 2,
+      "cells_changed": 2,
+      "rows_removed": 0,
+      "percentage_removed": 0.0,
+      "columns_affected": [
+        "value"
+      ],
+      "columns_removed": [],
+      "before_missing": 2,
+      "after_missing": 0,
+      "dtype_before": {
+        "value": "Int64",
+        "city": "object"
+      },
+      "dtype_after": {
+        "value": "object",
+        "city": "object"
+      },
+      "details": {
+        "imputation_value": 15.0,
+        "imputed_count": 2
+      },
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_and_index",
+            "passed": true
+          },
+          {
+            "name": "column_identity_and_order",
+            "passed": true
+          },
+          {
+            "name": "no_new_rows",
+            "passed": true
+          },
+          {
+            "name": "no_unexpected_empty_rows",
+            "passed": true
+          },
+          {
+            "name": "untargeted_values_and_dtypes",
+            "passed": true
+          },
+          {
+            "name": "unchanged_cells_preserved",
+            "passed": true
+          },
+          {
+            "name": "imputation_missingness",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "operation_id": "step-3",
+      "operation_type": "normalize_whitespace",
+      "column_name": "city",
+      "parameters": {},
+      "reason": "Explicit integration request",
+      "rows_before": 4,
+      "rows_after": 4,
+      "columns_before": 2,
+      "columns_after": 2,
+      "rows_affected": 1,
+      "cells_changed": 1,
+      "rows_removed": 0,
+      "percentage_removed": 0.0,
+      "columns_affected": [
+        "city"
+      ],
+      "columns_removed": [],
+      "before_missing": 0,
+      "after_missing": 0,
+      "dtype_before": {
+        "value": "object",
+        "city": "object"
+      },
+      "dtype_after": {
+        "value": "object",
+        "city": "object"
+      },
+      "details": {},
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_and_index",
+            "passed": true
+          },
+          {
+            "name": "column_identity_and_order",
+            "passed": true
+          },
+          {
+            "name": "no_new_rows",
+            "passed": true
+          },
+          {
+            "name": "no_unexpected_empty_rows",
+            "passed": true
+          },
+          {
+            "name": "untargeted_values_and_dtypes",
+            "passed": true
+          },
+          {
+            "name": "unchanged_cells_preserved",
+            "passed": true
+          },
+          {
+            "name": "missingness_preserved",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "operation_id": "step-4",
+      "operation_type": "remove_duplicates",
+      "column_name": null,
+      "parameters": {
+        "keep": "first"
+      },
+      "reason": "Explicit integration request",
+      "rows_before": 4,
+      "rows_after": 3,
+      "columns_before": 2,
+      "columns_after": 2,
+      "rows_affected": 1,
+      "cells_changed": 2,
+      "rows_removed": 1,
+      "percentage_removed": 25.0,
+      "columns_affected": [
+        "value",
+        "city"
+      ],
+      "columns_removed": [],
+      "before_missing": 0,
+      "after_missing": 0,
+      "dtype_before": {
+        "value": "object",
+        "city": "object"
+      },
+      "dtype_after": {
+        "value": "object",
+        "city": "object"
+      },
+      "details": {
+        "duplicate_rows_removed": 1
+      },
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "row_count_and_index",
+            "passed": true
+          },
+          {
+            "name": "column_identity_and_order",
+            "passed": true
+          },
+          {
+            "name": "no_new_rows",
+            "passed": true
+          },
+          {
+            "name": "no_unexpected_empty_rows",
+            "passed": true
+          },
+          {
+            "name": "untargeted_values_and_dtypes",
+            "passed": true
+          },
+          {
+            "name": "exact_duplicate_postcondition",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": []
+      }
+    }
+  ],
+  "validation_result": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "all_operation_postconditions",
+        "passed": true
+      },
+      {
+        "name": "row_and_column_accounting",
+        "passed": true
+      }
+    ],
+    "errors": [],
+    "warnings": []
+  }
+}

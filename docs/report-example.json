@@ -1,0 +1,3191 @@
+{
+  "report_id": "report:c683e7055e4e93bcb23eed5186f3c02b31e2a110027461b65799c9152d559b09",
+  "dataset_id": "00000000-0000-0000-0000-00000000007b",
+  "generated_at": "2025-01-01T00:00:00Z",
+  "report_version": "1.0",
+  "dataset": {
+    "dataset_id": "00000000-0000-0000-0000-00000000007b",
+    "source": "supplied",
+    "row_count": 20,
+    "column_count": 7,
+    "memory_usage_bytes": 6870,
+    "duplicate_row_count": 0,
+    "duplicate_row_percentage": 0.0,
+    "missing_cell_count": 10,
+    "columns_with_missingness": 1
+  },
+  "schema_profile": {
+    "columns": [
+      {
+        "column_name": "customer_id",
+        "pandas_dtype": "int64",
+        "semantic_type": "identifier",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 20,
+        "unique_percentage": 100.0,
+        "is_constant": false,
+        "is_potential_identifier": true,
+        "is_high_cardinality": true
+      },
+      {
+        "column_name": "amount",
+        "pandas_dtype": "float64",
+        "semantic_type": "numeric",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 20,
+        "unique_percentage": 100.0,
+        "is_constant": false,
+        "is_potential_identifier": false,
+        "is_high_cardinality": true
+      },
+      {
+        "column_name": "profit",
+        "pandas_dtype": "float64",
+        "semantic_type": "numeric",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 20,
+        "unique_percentage": 100.0,
+        "is_constant": false,
+        "is_potential_identifier": false,
+        "is_high_cardinality": true
+      },
+      {
+        "column_name": "missing",
+        "pandas_dtype": "float64",
+        "semantic_type": "numeric",
+        "missing_count": 10,
+        "missing_percentage": 50.0,
+        "unique_count": 10,
+        "unique_percentage": 100.0,
+        "is_constant": false,
+        "is_potential_identifier": false,
+        "is_high_cardinality": false
+      },
+      {
+        "column_name": "category",
+        "pandas_dtype": "str",
+        "semantic_type": "categorical",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 2,
+        "unique_percentage": 10.0,
+        "is_constant": false,
+        "is_potential_identifier": false,
+        "is_high_cardinality": false
+      },
+      {
+        "column_name": "date",
+        "pandas_dtype": "datetime64[us]",
+        "semantic_type": "datetime",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 20,
+        "unique_percentage": 100.0,
+        "is_constant": false,
+        "is_potential_identifier": false,
+        "is_high_cardinality": true
+      },
+      {
+        "column_name": "notes",
+        "pandas_dtype": "str",
+        "semantic_type": "text",
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "unique_count": 1,
+        "unique_percentage": 5.0,
+        "is_constant": true,
+        "is_potential_identifier": false,
+        "is_high_cardinality": false
+      }
+    ],
+    "omitted_column_count": 0,
+    "profile_rule_version": "phase2-v1"
+  },
+  "quality": {
+    "dataset_id": "00000000-0000-0000-0000-00000000007b",
+    "rule_version": "phase3-v1",
+    "profile_rule_version": "phase2-v1",
+    "overall_score": 97.26,
+    "overall_status": "excellent",
+    "overall_formula": "round(sum(dimension.score * dimension.effective_weight), 2)",
+    "assessed_dimension_count": 5,
+    "dimensions": [
+      {
+        "dimension": "completeness",
+        "score": 92.86,
+        "status": "excellent",
+        "weight": 0.3,
+        "effective_weight": 0.3,
+        "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+        "explanation": "Completeness measures present cells using pandas null semantics; CSV empty strings are values.",
+        "indicators": {
+          "missing_cells": 10,
+          "all_null_columns": 0,
+          "affected_count": 10,
+          "evaluated_count": 140
+        },
+        "issue_count": 1
+      },
+      {
+        "dimension": "uniqueness",
+        "score": 100.0,
+        "status": "excellent",
+        "weight": 0.2,
+        "effective_weight": 0.2,
+        "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+        "explanation": "Uniqueness measures full-row repetitions. Identifier and high-cardinality columns incur no penalty.",
+        "indicators": {
+          "duplicate_rows": 0,
+          "potential_identifier_columns": 1,
+          "high_cardinality_columns": 4,
+          "affected_count": 0,
+          "evaluated_count": 20
+        },
+        "issue_count": 1
+      },
+      {
+        "dimension": "validity",
+        "score": 100.0,
+        "status": "excellent",
+        "weight": 0.2,
+        "effective_weight": 0.2,
+        "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+        "explanation": "Validity screens assessed non-null native numeric values for infinity only; schema uncertainty is advisory, not proof of invalidity.",
+        "indicators": {
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "unrepresentable_count": 0,
+          "affected_count": 0,
+          "evaluated_count": 70
+        },
+        "issue_count": 0
+      },
+      {
+        "dimension": "consistency",
+        "score": 100.0,
+        "status": "excellent",
+        "weight": 0.15,
+        "effective_weight": 0.15,
+        "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+        "explanation": "Consistency screens only observed, untruncated top-category labels for potential case/whitespace fragmentation. Coverage is partial; categorical missingness is scored only under completeness.",
+        "indicators": {
+          "observed_category_occurrences": 20,
+          "categorical_non_null_count": 20,
+          "category_observation_percentage": 100.0,
+          "categorical_missing_count": 0,
+          "fragmented_columns": 0,
+          "excluded_truncated_labels": 0,
+          "excluded_ambiguous_labels": 0,
+          "constant_columns": 1,
+          "affected_count": 0,
+          "evaluated_count": 20
+        },
+        "issue_count": 4
+      },
+      {
+        "dimension": "outlier_health",
+        "score": 96.0,
+        "status": "excellent",
+        "weight": 0.15,
+        "effective_weight": 0.15,
+        "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+        "explanation": "Outlier health measures the share within IQR fences among eligible finite numeric cells. Small samples, zero-IQR/unavailable fences, and identifiers are excluded. It measures investigation burden, not invalid data.",
+        "indicators": {
+          "potential_outlier_cells": 2,
+          "assessed_numeric_columns": 3,
+          "unassessed_numeric_columns": 0,
+          "excluded_identifier_columns": 1,
+          "excluded_context_columns": 0,
+          "affected_count": 2,
+          "evaluated_count": 50
+        },
+        "issue_count": 2
+      }
+    ],
+    "issues": [
+      {
+        "id": "missing_values:column:missing",
+        "dimension": "completeness",
+        "category": "completeness",
+        "severity": "critical",
+        "title": "Missing values",
+        "message": "Column \"missing\" has 10 missing values (50.00%).",
+        "column_name": "missing",
+        "metric": "missing_percentage",
+        "value": 50.0,
+        "threshold": 50.0,
+        "affected_rows": 10,
+        "affected_percentage": 50.0,
+        "affects_score": true,
+        "recommendation": "Review source availability and the column's role before choosing treatment."
+      },
+      {
+        "id": "potential_statistical_outliers:column:amount",
+        "dimension": "outlier_health",
+        "category": "outlier",
+        "severity": "warning",
+        "title": "Potential statistical outliers",
+        "message": "Column \"amount\" has 1 potential statistical outliers (5.00% of assessed finite values) outside 1.5×IQR fences. Prevalence warrants particular review. These observations may be legitimate, especially in skewed distributions.",
+        "column_name": "amount",
+        "metric": "outlier_percentage",
+        "value": 5.0,
+        "threshold": 1.0,
+        "affected_rows": 1,
+        "affected_percentage": 5.0,
+        "affects_score": true,
+        "recommendation": "Investigate distribution shape, domain context, and source records before deciding whether treatment is warranted."
+      },
+      {
+        "id": "potential_statistical_outliers:column:profit",
+        "dimension": "outlier_health",
+        "category": "outlier",
+        "severity": "warning",
+        "title": "Potential statistical outliers",
+        "message": "Column \"profit\" has 1 potential statistical outliers (5.00% of assessed finite values) outside 1.5×IQR fences. Prevalence warrants particular review. These observations may be legitimate, especially in skewed distributions.",
+        "column_name": "profit",
+        "metric": "outlier_percentage",
+        "value": 5.0,
+        "threshold": 1.0,
+        "affected_rows": 1,
+        "affected_percentage": 5.0,
+        "affects_score": true,
+        "recommendation": "Investigate distribution shape, domain context, and source records before deciding whether treatment is warranted."
+      },
+      {
+        "id": "constant_column:column:notes",
+        "dimension": "consistency",
+        "category": "consistency",
+        "severity": "info",
+        "title": "Constant column",
+        "message": "Column \"notes\" contains only one distinct non-null value; this may be intentional.",
+        "column_name": "notes",
+        "metric": "unique_count",
+        "value": 1,
+        "threshold": null,
+        "affected_rows": null,
+        "affected_percentage": null,
+        "affects_score": false,
+        "recommendation": "Review the column's role; constants are not automatically defects."
+      },
+      {
+        "id": "high_cardinality_context:column:amount",
+        "dimension": "consistency",
+        "category": "schema",
+        "severity": "info",
+        "title": "High cardinality context",
+        "message": "Column \"amount\" has high cardinality; this is contextual information, not a defect.",
+        "column_name": "amount",
+        "metric": "unique_count",
+        "value": 20,
+        "threshold": null,
+        "affected_rows": null,
+        "affected_percentage": null,
+        "affects_score": false,
+        "recommendation": "Review cardinality against intended role without assuming a fixed vocabulary."
+      },
+      {
+        "id": "potential_identifier:column:customer_id",
+        "dimension": "uniqueness",
+        "category": "schema",
+        "severity": "info",
+        "title": "Potential identifier",
+        "message": "Column \"customer_id\" appears to be an identifier. This does not reduce quality scores.",
+        "column_name": "customer_id",
+        "metric": "unique_percentage",
+        "value": 100.0,
+        "threshold": null,
+        "affected_rows": null,
+        "affected_percentage": null,
+        "affects_score": false,
+        "recommendation": "Confirm the key's role and uniqueness requirements with the data owner."
+      },
+      {
+        "id": "high_cardinality_context:column:date",
+        "dimension": "consistency",
+        "category": "schema",
+        "severity": "info",
+        "title": "High cardinality context",
+        "message": "Column \"date\" has high cardinality; this is contextual information, not a defect.",
+        "column_name": "date",
+        "metric": "unique_count",
+        "value": 20,
+        "threshold": null,
+        "affected_rows": null,
+        "affected_percentage": null,
+        "affects_score": false,
+        "recommendation": "Review cardinality against intended role without assuming a fixed vocabulary."
+      },
+      {
+        "id": "high_cardinality_context:column:profit",
+        "dimension": "consistency",
+        "category": "schema",
+        "severity": "info",
+        "title": "High cardinality context",
+        "message": "Column \"profit\" has high cardinality; this is contextual information, not a defect.",
+        "column_name": "profit",
+        "metric": "unique_count",
+        "value": 20,
+        "threshold": null,
+        "affected_rows": null,
+        "affected_percentage": null,
+        "affects_score": false,
+        "recommendation": "Review cardinality against intended role without assuming a fixed vocabulary."
+      }
+    ],
+    "recommendations": [
+      {
+        "issue_id": "missing_values:column:missing",
+        "severity": "critical",
+        "message": "Review source availability and the column's role before choosing treatment."
+      },
+      {
+        "issue_id": "potential_statistical_outliers:column:amount",
+        "severity": "warning",
+        "message": "Investigate distribution shape, domain context, and source records before deciding whether treatment is warranted."
+      },
+      {
+        "issue_id": "potential_statistical_outliers:column:profit",
+        "severity": "warning",
+        "message": "Investigate distribution shape, domain context, and source records before deciding whether treatment is warranted."
+      },
+      {
+        "issue_id": "constant_column:column:notes",
+        "severity": "info",
+        "message": "Review the column's role; constants are not automatically defects."
+      },
+      {
+        "issue_id": "high_cardinality_context:column:amount",
+        "severity": "info",
+        "message": "Review cardinality against intended role without assuming a fixed vocabulary."
+      },
+      {
+        "issue_id": "potential_identifier:column:customer_id",
+        "severity": "info",
+        "message": "Confirm the key's role and uniqueness requirements with the data owner."
+      },
+      {
+        "issue_id": "high_cardinality_context:column:date",
+        "severity": "info",
+        "message": "Review cardinality against intended role without assuming a fixed vocabulary."
+      },
+      {
+        "issue_id": "high_cardinality_context:column:profit",
+        "severity": "info",
+        "message": "Review cardinality against intended role without assuming a fixed vocabulary."
+      }
+    ],
+    "total_issues": 8,
+    "critical_issue_count": 1,
+    "warning_issue_count": 2,
+    "info_issue_count": 5,
+    "summary": "Dataset contains 20 rows and 7 columns. Heuristic quality score: 97.26 (excellent); 5/5 dimensions assessed. 10 missing cells and 0 duplicate rows. Issues: 1 critical, 2 warning, 5 informational. Unassessed dimensions are excluded and weights are renormalized; a high score does not validate unassessed properties. No cleaning was performed."
+  },
+  "cleaning": {
+    "proposed_plan": {
+      "dataset_id": "00000000-0000-0000-0000-00000000007b",
+      "plan_version": "1.0",
+      "profile_rule_version": "phase2-v1",
+      "quality_rule_version": "phase3-v1",
+      "actions": [],
+      "review_items": [
+        {
+          "action_id": "constant:ab5aa97074c454a0632057e704220d9a6678fbf773a0a5806fc09b8173b07309",
+          "rule_id": "constant",
+          "operation_type": "drop_constant_columns",
+          "column_name": "notes",
+          "parameters": {
+            "columns": [
+              "notes"
+            ]
+          },
+          "decision": "review",
+          "reason": "A constant may be a business attribute, join field, or placeholder; review before changing schema.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "unique_count",
+              "value": 1,
+              "threshold": null
+            }
+          ],
+          "issue_ids": [
+            "constant_column:column:notes"
+          ],
+          "priority": 50
+        },
+        {
+          "action_id": "outliers:cf38d95c9c6b1d9d5125c04d41a54df57727ef4cfb3f5116a602fe2b25115c13",
+          "rule_id": "outliers",
+          "operation_type": "clip_outliers",
+          "column_name": "amount",
+          "parameters": {
+            "allow_identifier": false
+          },
+          "decision": "review",
+          "reason": "IQR outliers may be legitimate observations. Review context and recheck fences after earlier changes; handle infinity first.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "outlier_count",
+              "value": 1,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "outlier_percentage",
+              "value": 5.0,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "method",
+              "value": "iqr",
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "lower_fence",
+              "value": -9.500000000000004,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "upper_fence",
+              "value": 28.500000000000004,
+              "threshold": null
+            }
+          ],
+          "issue_ids": [
+            "high_cardinality_context:column:amount",
+            "potential_statistical_outliers:column:amount"
+          ],
+          "priority": 70
+        },
+        {
+          "action_id": "outliers:d23be8d1141403ea5dd4df238b3b374b09c14e6671fb22a6c2e40c72cef92e26",
+          "rule_id": "outliers",
+          "operation_type": "clip_outliers",
+          "column_name": "profit",
+          "parameters": {
+            "allow_identifier": false
+          },
+          "decision": "review",
+          "reason": "IQR outliers may be legitimate observations. Review context and recheck fences after earlier changes; handle infinity first.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "outlier_count",
+              "value": 1,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "outlier_percentage",
+              "value": 5.0,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "method",
+              "value": "iqr",
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "lower_fence",
+              "value": -19.000000000000007,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "upper_fence",
+              "value": 57.00000000000001,
+              "threshold": null
+            }
+          ],
+          "issue_ids": [
+            "high_cardinality_context:column:profit",
+            "potential_statistical_outliers:column:profit"
+          ],
+          "priority": 70
+        }
+      ],
+      "abstentions": [
+        {
+          "action_id": "identifier:1e38d67dbe8f47d244e0ba9ff270b34e68b87c5bb5eac86ceb6447f6b4a0c40c",
+          "rule_id": "identifier",
+          "operation_type": null,
+          "column_name": "customer_id",
+          "parameters": {},
+          "decision": "abstain",
+          "reason": "Potential identifier detected; transformations or synthesized values could break referential identity.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "is_potential_identifier",
+              "value": true,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "identifier_signals",
+              "value": "high_uniqueness,integer_sequence,name",
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "missing_count",
+              "value": 0,
+              "threshold": null
+            }
+          ],
+          "issue_ids": [
+            "potential_identifier:column:customer_id"
+          ],
+          "priority": 0
+        },
+        {
+          "action_id": "missing:ffa63583dfa6706b87d284b86b0d693a161e4840aad2c5cf6b5d27c3b9621f7d",
+          "rule_id": "missing",
+          "operation_type": "impute_numeric",
+          "column_name": "missing",
+          "parameters": {
+            "strategy": "median"
+          },
+          "decision": "abstain",
+          "reason": "At least 50% of values are missing; automatic imputation may distort the distribution.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "missing_count",
+              "value": 10,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "missing_percentage",
+              "value": 50.0,
+              "threshold": 5.0
+            },
+            {
+              "source": "profile",
+              "metric": "non_null_count",
+              "value": 10,
+              "threshold": 20
+            },
+            {
+              "source": "profile",
+              "metric": "semantic_type",
+              "value": "numeric",
+              "threshold": null
+            },
+            {
+              "source": "policy",
+              "metric": "abstain_missing_percentage",
+              "value": 50.0,
+              "threshold": null
+            }
+          ],
+          "issue_ids": [
+            "missing_values:column:missing"
+          ],
+          "priority": 30
+        },
+        {
+          "action_id": "cardinality:cf38d95c9c6b1d9d5125c04d41a54df57727ef4cfb3f5116a602fe2b25115c13",
+          "rule_id": "cardinality",
+          "operation_type": null,
+          "column_name": "amount",
+          "parameters": {},
+          "decision": "abstain",
+          "reason": "High cardinality alone is not bad data; no encoding, bucketing, or removal is proposed.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "is_high_cardinality",
+              "value": true,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "unique_count",
+              "value": 20,
+              "threshold": null
+            }
+          ],
+          "issue_ids": [
+            "high_cardinality_context:column:amount",
+            "potential_statistical_outliers:column:amount"
+          ],
+          "priority": 80
+        },
+        {
+          "action_id": "skewness:cf38d95c9c6b1d9d5125c04d41a54df57727ef4cfb3f5116a602fe2b25115c13",
+          "rule_id": "skewness",
+          "operation_type": null,
+          "column_name": "amount",
+          "parameters": {},
+          "decision": "abstain",
+          "reason": "Skewness describes distribution shape, not dirtiness; no scaling or log transformation is proposed.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "skewness",
+              "value": 4.467585765299951,
+              "threshold": 1.0
+            }
+          ],
+          "issue_ids": [
+            "high_cardinality_context:column:amount",
+            "potential_statistical_outliers:column:amount"
+          ],
+          "priority": 80
+        },
+        {
+          "action_id": "cardinality:0e87632cd46bd4907c516317eb6d81fe0f921a23c7643018f21292894b470681",
+          "rule_id": "cardinality",
+          "operation_type": null,
+          "column_name": "date",
+          "parameters": {},
+          "decision": "abstain",
+          "reason": "High cardinality alone is not bad data; no encoding, bucketing, or removal is proposed.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "is_high_cardinality",
+              "value": true,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "unique_count",
+              "value": 20,
+              "threshold": null
+            }
+          ],
+          "issue_ids": [
+            "high_cardinality_context:column:date"
+          ],
+          "priority": 80
+        },
+        {
+          "action_id": "cardinality:d23be8d1141403ea5dd4df238b3b374b09c14e6671fb22a6c2e40c72cef92e26",
+          "rule_id": "cardinality",
+          "operation_type": null,
+          "column_name": "profit",
+          "parameters": {},
+          "decision": "abstain",
+          "reason": "High cardinality alone is not bad data; no encoding, bucketing, or removal is proposed.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "is_high_cardinality",
+              "value": true,
+              "threshold": null
+            },
+            {
+              "source": "profile",
+              "metric": "unique_count",
+              "value": 20,
+              "threshold": null
+            }
+          ],
+          "issue_ids": [
+            "high_cardinality_context:column:profit",
+            "potential_statistical_outliers:column:profit"
+          ],
+          "priority": 80
+        },
+        {
+          "action_id": "skewness:d23be8d1141403ea5dd4df238b3b374b09c14e6671fb22a6c2e40c72cef92e26",
+          "rule_id": "skewness",
+          "operation_type": null,
+          "column_name": "profit",
+          "parameters": {},
+          "decision": "abstain",
+          "reason": "Skewness describes distribution shape, not dirtiness; no scaling or log transformation is proposed.",
+          "evidence": [
+            {
+              "source": "profile",
+              "metric": "skewness",
+              "value": 4.467585765299951,
+              "threshold": 1.0
+            }
+          ],
+          "issue_ids": [
+            "high_cardinality_context:column:profit",
+            "potential_statistical_outliers:column:profit"
+          ],
+          "priority": 80
+        }
+      ],
+      "summary": "0 actions eligible for explicit execution, 3 items require review, and 7 abstentions. Identifiers are protected. No transformations were executed."
+    },
+    "proposed_plan_source": "supplied",
+    "execution_status": "not_available",
+    "execution_reason": "execution_artifact_not_supplied",
+    "execution_result": null,
+    "proposed_action_count": 0,
+    "executed_action_count": 0,
+    "cleaning_summary": "0 proposed actions; 0 recorded executions. No execution artifact supplied; prior execution is unknown."
+  },
+  "eda": {
+    "dataset_id": "00000000-0000-0000-0000-00000000007b",
+    "analysis_version": "phase6-v1",
+    "source": "supplied",
+    "options": {
+      "top_n_categories": 10,
+      "max_correlation_columns": 100,
+      "minimum_correlation_pairs": 3,
+      "strong_correlation_threshold": 0.7,
+      "symmetric_skewness_threshold": 0.5,
+      "dominant_category_percentage": 80.0
+    },
+    "row_count": 20,
+    "column_count": 7,
+    "feature_types": {
+      "numeric": [
+        "amount",
+        "missing",
+        "profit"
+      ],
+      "categorical": [
+        "category"
+      ],
+      "boolean": [],
+      "datetime": [
+        "date"
+      ],
+      "datetime_candidate": [],
+      "text": [
+        "notes"
+      ],
+      "identifier": [
+        "customer_id"
+      ],
+      "unknown": []
+    },
+    "feature_type_counts": {
+      "numeric": 3,
+      "categorical": 1,
+      "boolean": 0,
+      "datetime": 1,
+      "datetime_candidate": 0,
+      "text": 1,
+      "identifier": 1,
+      "unknown": 0
+    },
+    "numeric_analysis": [
+      {
+        "column_name": "amount",
+        "missing_count": 0,
+        "statistics": {
+          "count": 20,
+          "finite_count": 20,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "unrepresentable_count": 0,
+          "mean": 58.550000000000004,
+          "median": 9.5,
+          "std": 221.66201749510446,
+          "min": 0.0,
+          "max": 1000.0,
+          "q1": 4.75,
+          "q3": 14.25,
+          "iqr": 9.500000000000002,
+          "skewness": 4.467585765299951,
+          "unavailable_metrics": [],
+          "outliers": {
+            "method": "iqr",
+            "multiplier": 1.5,
+            "status": "assessed",
+            "finite_count": 20,
+            "lower_fence": -9.500000000000004,
+            "upper_fence": 28.500000000000004,
+            "count": 1,
+            "percentage": 5.0
+          }
+        },
+        "distribution_shape": "right_skewed",
+        "distribution_basis": "Skewness heuristic only; no normality test was performed.",
+        "quantiles": {
+          "p01": 0.19,
+          "p05": 0.9500000000000001,
+          "p25": 4.75,
+          "p50": 9.5,
+          "p75": 14.25,
+          "p95": 67.1000000000007,
+          "p99": 813.4199999999987
+        },
+        "zero_count": 1,
+        "negative_count": 0,
+        "positive_count": 19,
+        "unavailable_reason": null
+      },
+      {
+        "column_name": "missing",
+        "missing_count": 10,
+        "statistics": {
+          "count": 10,
+          "finite_count": 10,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "unrepresentable_count": 0,
+          "mean": 4.5,
+          "median": 4.5,
+          "std": 3.027650354097492,
+          "min": 0.0,
+          "max": 9.0,
+          "q1": 2.25,
+          "q3": 6.75,
+          "iqr": 4.5,
+          "skewness": -1.0125771241400219e-16,
+          "unavailable_metrics": [],
+          "outliers": {
+            "method": "iqr",
+            "multiplier": 1.5,
+            "status": "assessed",
+            "finite_count": 10,
+            "lower_fence": -4.5,
+            "upper_fence": 13.5,
+            "count": 0,
+            "percentage": 0.0
+          }
+        },
+        "distribution_shape": "approximately_symmetric",
+        "distribution_basis": "Skewness heuristic only; no normality test was performed.",
+        "quantiles": {
+          "p01": 0.08999999999999998,
+          "p05": 0.44999999999999996,
+          "p25": 2.25,
+          "p50": 4.5,
+          "p75": 6.75,
+          "p95": 8.549999999999999,
+          "p99": 8.91
+        },
+        "zero_count": 1,
+        "negative_count": 0,
+        "positive_count": 9,
+        "unavailable_reason": null
+      },
+      {
+        "column_name": "profit",
+        "missing_count": 0,
+        "statistics": {
+          "count": 20,
+          "finite_count": 20,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "unrepresentable_count": 0,
+          "mean": 117.10000000000001,
+          "median": 19.0,
+          "std": 443.32403499020893,
+          "min": 0.0,
+          "max": 2000.0,
+          "q1": 9.5,
+          "q3": 28.5,
+          "iqr": 19.000000000000004,
+          "skewness": 4.467585765299951,
+          "unavailable_metrics": [],
+          "outliers": {
+            "method": "iqr",
+            "multiplier": 1.5,
+            "status": "assessed",
+            "finite_count": 20,
+            "lower_fence": -19.000000000000007,
+            "upper_fence": 57.00000000000001,
+            "count": 1,
+            "percentage": 5.0
+          }
+        },
+        "distribution_shape": "right_skewed",
+        "distribution_basis": "Skewness heuristic only; no normality test was performed.",
+        "quantiles": {
+          "p01": 0.38,
+          "p05": 1.9000000000000001,
+          "p25": 9.5,
+          "p50": 19.0,
+          "p75": 28.5,
+          "p95": 134.2000000000014,
+          "p99": 1626.8399999999974
+        },
+        "zero_count": 1,
+        "negative_count": 0,
+        "positive_count": 19,
+        "unavailable_reason": null
+      }
+    ],
+    "categorical_analysis": [
+      {
+        "column_name": "category",
+        "unique_count": 2,
+        "missing_count": 0,
+        "non_null_count": 20,
+        "top_values": [
+          {
+            "value": "private-category",
+            "count": 18,
+            "percentage": 90.0,
+            "value_truncated": false
+          },
+          {
+            "value": "other",
+            "count": 2,
+            "percentage": 10.0,
+            "value_truncated": false
+          }
+        ],
+        "top_category_percentage": 90.0,
+        "omitted_category_count": 0
+      }
+    ],
+    "datetime_analysis": [
+      {
+        "column_name": "date",
+        "missing_count": 0,
+        "statistics": {
+          "count": 20,
+          "is_candidate": false,
+          "minimum_datetime": "2025-01-01T00:00:00",
+          "maximum_datetime": "2025-01-20T00:00:00",
+          "date_range_seconds": 1641600.0,
+          "warning": null
+        }
+      }
+    ],
+    "text_analysis": [
+      {
+        "column_name": "notes",
+        "non_null_count": 20,
+        "missing_count": 0,
+        "unique_count": 1,
+        "min_length": 184,
+        "max_length": 184,
+        "mean_length": 184.0,
+        "median_length": 184.0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      }
+    ],
+    "missingness": [
+      {
+        "column_name": "amount",
+        "missing_count": 0,
+        "missing_percentage": 0.0
+      },
+      {
+        "column_name": "category",
+        "missing_count": 0,
+        "missing_percentage": 0.0
+      },
+      {
+        "column_name": "customer_id",
+        "missing_count": 0,
+        "missing_percentage": 0.0
+      },
+      {
+        "column_name": "date",
+        "missing_count": 0,
+        "missing_percentage": 0.0
+      },
+      {
+        "column_name": "missing",
+        "missing_count": 10,
+        "missing_percentage": 50.0
+      },
+      {
+        "column_name": "notes",
+        "missing_count": 0,
+        "missing_percentage": 0.0
+      },
+      {
+        "column_name": "profit",
+        "missing_count": 0,
+        "missing_percentage": 0.0
+      }
+    ],
+    "missing_cell_count": 10,
+    "duplicate_row_count": 0,
+    "correlations": {
+      "columns": [
+        "amount",
+        "missing",
+        "profit"
+      ],
+      "method": "pearson",
+      "matrix": [
+        [
+          1.0,
+          0.529276794928204,
+          1.0
+        ],
+        [
+          0.529276794928204,
+          1.0,
+          0.529276794928204
+        ],
+        [
+          1.0,
+          0.529276794928204,
+          1.0
+        ]
+      ],
+      "pair_counts": [
+        [
+          20,
+          10,
+          20
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          20,
+          10,
+          20
+        ]
+      ],
+      "strong_pairs": [
+        {
+          "column_a": "amount",
+          "column_b": "profit",
+          "correlation": 1.0,
+          "pair_count": 20,
+          "method": "pearson",
+          "strength": "strong"
+        }
+      ],
+      "excluded_columns": [
+        {
+          "column_name": "category",
+          "reason": "semantic_type:categorical"
+        },
+        {
+          "column_name": "customer_id",
+          "reason": "identifier_protection"
+        },
+        {
+          "column_name": "date",
+          "reason": "semantic_type:datetime"
+        },
+        {
+          "column_name": "notes",
+          "reason": "semantic_type:text"
+        }
+      ],
+      "minimum_pairs": 3,
+      "unavailable_policy": "Null means insufficient pairwise finite observations or zero variance."
+    },
+    "relationships": [
+      {
+        "column_a": "amount",
+        "column_b": "profit",
+        "correlation": 1.0,
+        "pair_count": 20,
+        "method": "pearson",
+        "strength": "strong"
+      }
+    ],
+    "grouped_relationships_status": "deferred: numeric Pearson relationships only",
+    "flags": {
+      "has_numeric_data": true,
+      "has_categorical_data": true,
+      "has_datetime_data": true,
+      "has_text_data": true,
+      "has_missing_values": true,
+      "has_strong_correlations": true,
+      "has_high_cardinality_columns": true,
+      "has_potential_identifiers": true
+    },
+    "findings": [
+      {
+        "finding_id": "cardinality:ad6dfddc65119a95719517c45512ba3e54199871ab8a8ebf57b8dbc6f6a6475f",
+        "type": "cardinality",
+        "severity": "info",
+        "columns": [
+          "amount"
+        ],
+        "message": "Many distinct values are observed; cardinality alone is not a defect.",
+        "evidence": {
+          "unique_count": 20,
+          "unique_percentage": 100.0
+        }
+      },
+      {
+        "finding_id": "cardinality:5d7c415d255228c27493f57095b023048788a10ab172f77862ca1d868a6ed2ee",
+        "type": "cardinality",
+        "severity": "info",
+        "columns": [
+          "customer_id"
+        ],
+        "message": "Many distinct values are observed; cardinality alone is not a defect.",
+        "evidence": {
+          "unique_count": 20,
+          "unique_percentage": 100.0
+        }
+      },
+      {
+        "finding_id": "cardinality:b1b1eb09a770695477874d6f8612243fe207a7d42fc62ecc9cba7d1d368fe716",
+        "type": "cardinality",
+        "severity": "info",
+        "columns": [
+          "date"
+        ],
+        "message": "Many distinct values are observed; cardinality alone is not a defect.",
+        "evidence": {
+          "unique_count": 20,
+          "unique_percentage": 100.0
+        }
+      },
+      {
+        "finding_id": "cardinality:64ecec3a1a99c00ffae5cf1a4fdab26cf3c94991fbfa198b32dc92a54809c366",
+        "type": "cardinality",
+        "severity": "info",
+        "columns": [
+          "profit"
+        ],
+        "message": "Many distinct values are observed; cardinality alone is not a defect.",
+        "evidence": {
+          "unique_count": 20,
+          "unique_percentage": 100.0
+        }
+      },
+      {
+        "finding_id": "categorical:7609409209d9d1717be992c9db3f64fa89f480c16f12e4cc9cabc5c41bbfe475",
+        "type": "categorical",
+        "severity": "info",
+        "columns": [
+          "category"
+        ],
+        "message": "The most frequent category accounts for a large share of observed values.",
+        "evidence": {
+          "top_category_percentage": 90.0,
+          "threshold": 80
+        }
+      },
+      {
+        "finding_id": "correlation:d46b9ca6487ad3e4e047cd3eb29d0fae857db8a935a0ca83400693534b60ca3a",
+        "type": "correlation",
+        "severity": "info",
+        "columns": [
+          "amount",
+          "profit"
+        ],
+        "message": "Strong statistical association among paired finite observations; correlation is not causation.",
+        "evidence": {
+          "correlation": 1.0,
+          "pair_count": 20,
+          "threshold": 0.7
+        }
+      },
+      {
+        "finding_id": "distribution:ad6dfddc65119a95719517c45512ba3e54199871ab8a8ebf57b8dbc6f6a6475f",
+        "type": "distribution",
+        "severity": "info",
+        "columns": [
+          "amount"
+        ],
+        "message": "Finite observations are described as right_skewed; this is a heuristic, not a quality judgment.",
+        "evidence": {
+          "skewness": 4.467585765299951,
+          "finite_count": 20,
+          "threshold": 0.5
+        }
+      },
+      {
+        "finding_id": "distribution:64ecec3a1a99c00ffae5cf1a4fdab26cf3c94991fbfa198b32dc92a54809c366",
+        "type": "distribution",
+        "severity": "info",
+        "columns": [
+          "profit"
+        ],
+        "message": "Finite observations are described as right_skewed; this is a heuristic, not a quality judgment.",
+        "evidence": {
+          "skewness": 4.467585765299951,
+          "finite_count": 20,
+          "threshold": 0.5
+        }
+      },
+      {
+        "finding_id": "missingness:ce5ddeb111be91a32c8d2a395d7a1d6a167434e10c86a8f0660f02e7da24a467",
+        "type": "missingness",
+        "severity": "info",
+        "columns": [
+          "missing"
+        ],
+        "message": "Missing observations remain in this column; no imputation was performed.",
+        "evidence": {
+          "missing_count": 10,
+          "missing_percentage": 50.0
+        }
+      }
+    ],
+    "summary": "Analyzed 20 rows and 7 columns from supplied data. 3 analytical numeric columns and 1 strong Pearson pairs. Descriptive analysis only; no cleaning or causal inference was performed.",
+    "limitations": [
+      "Only bounded category labels are exposed; no raw text or rows are returned.",
+      "Date-like strings are not converted; only native datetimes receive temporal analysis.",
+      "Infinity is excluded from temporary calculations, not changed in the dataset.",
+      "Pearson uses pairwise finite observations; sample counts may differ by pair.",
+      "Grouped categorical/numeric summaries and entropy are deferred.",
+      "No charts, significance tests, normality tests, or LLM narratives."
+    ]
+  },
+  "visualizations": {
+    "dataset_id": "00000000-0000-0000-0000-00000000007b",
+    "source": "supplied",
+    "visualization_version": "phase7-v1",
+    "row_count": 20,
+    "column_count": 7,
+    "charts": [
+      {
+        "chart_id": "missingness_bar:d37914c50d4deb6cb0f8fafb8733abb0a8b568e62dd14a186bc06f832b373ef2",
+        "chart_type": "missingness_bar",
+        "title": "missingness_bar: missing",
+        "description": "Observed missingness warrants a bounded column overview.",
+        "reason": "Observed missingness warrants a bounded column overview.",
+        "priority": 10,
+        "x_column": null,
+        "y_column": null,
+        "color_column": null,
+        "aggregation": "eda_missing_counts",
+        "data_columns": [
+          "missing"
+        ],
+        "evidence": {
+          "eligible_columns": 1,
+          "displayed_columns": 1,
+          "missing_percentages": [
+            50.0
+          ]
+        },
+        "warnings": [],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "hovertemplate": "%{text}<br>Count: %{y}<extra></extra>",
+              "text": [
+                "missing"
+              ],
+              "x": [
+                "category-0"
+              ],
+              "y": [
+                10
+              ],
+              "type": "bar"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "missingness_bar: missing"
+            },
+            "xaxis": {
+              "categoryarray": [
+                "category-0"
+              ],
+              "categoryorder": "array",
+              "tickmode": "array",
+              "ticktext": [
+                "missing"
+              ],
+              "tickvals": [
+                "category-0"
+              ]
+            },
+            "yaxis": {
+              "title": {
+                "text": "Count"
+              }
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "histogram:0fb3f1123a66adb975fd6a247407fe05cad53b5165fb730d21c4b20e38f83268",
+        "chart_type": "histogram",
+        "title": "histogram: amount",
+        "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "priority": 20,
+        "x_column": "amount",
+        "y_column": null,
+        "color_column": null,
+        "aggregation": "equal_width_histogram_counts",
+        "data_columns": [
+          "amount"
+        ],
+        "evidence": {
+          "semantic_type": "numeric",
+          "finite_count": 20,
+          "missing_count": 0,
+          "is_identifier": false,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "bin_count": 5,
+          "bin_edges": [
+            0.0,
+            200.0,
+            400.0,
+            600.0000000000001,
+            800.0,
+            1000.0
+          ],
+          "excluded_rows": 0
+        },
+        "warnings": [
+          "Histogram counts use all finite observations; last bin includes the upper edge."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "hovertemplate": "Center: %{x}<br>Count: %{y}<extra></extra>",
+              "width": [
+                200.0,
+                200.0,
+                200.00000000000006,
+                199.99999999999994,
+                199.99999999999994
+              ],
+              "x": [
+                100.0,
+                300.00000000000006,
+                500.0,
+                700.0000000000001,
+                900.0
+              ],
+              "y": [
+                19,
+                0,
+                0,
+                0,
+                1
+              ],
+              "type": "bar"
+            }
+          ],
+          "layout": {
+            "bargap": 0,
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "histogram: amount"
+            },
+            "xaxis": {
+              "title": {
+                "text": "amount"
+              }
+            },
+            "yaxis": {
+              "title": {
+                "text": "Finite observation count"
+              }
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "box:8c50848d812047ba49d864a0793f0a0067dccfb02c662dd85ac556a83e8ec2a2",
+        "chart_type": "box",
+        "title": "box: amount",
+        "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "priority": 20,
+        "x_column": null,
+        "y_column": "amount",
+        "color_column": null,
+        "aggregation": "eda_quartiles_min_max_whiskers",
+        "data_columns": [
+          "amount"
+        ],
+        "evidence": {
+          "semantic_type": "numeric",
+          "finite_count": 20,
+          "missing_count": 0,
+          "is_identifier": false,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "q1": 4.75,
+          "median": 9.5,
+          "q3": 14.25,
+          "excluded_rows": 0
+        },
+        "warnings": [
+          "Whiskers show the full finite min/max, not Tukey fences. Individual points are not rendered."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "boxpoints": false,
+              "lowerfence": [
+                0.0
+              ],
+              "median": [
+                9.5
+              ],
+              "name": "amount",
+              "q1": [
+                4.75
+              ],
+              "q3": [
+                14.25
+              ],
+              "upperfence": [
+                1000.0
+              ],
+              "type": "box"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "box: amount"
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "histogram:0a93063834142f062185000e35dd25228a7786584a3b817c0008f6d4249ec5ac",
+        "chart_type": "histogram",
+        "title": "histogram: profit",
+        "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "priority": 20,
+        "x_column": "profit",
+        "y_column": null,
+        "color_column": null,
+        "aggregation": "equal_width_histogram_counts",
+        "data_columns": [
+          "profit"
+        ],
+        "evidence": {
+          "semantic_type": "numeric",
+          "finite_count": 20,
+          "missing_count": 0,
+          "is_identifier": false,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "bin_count": 5,
+          "bin_edges": [
+            0.0,
+            400.0,
+            800.0,
+            1200.0000000000002,
+            1600.0,
+            2000.0
+          ],
+          "excluded_rows": 0
+        },
+        "warnings": [
+          "Histogram counts use all finite observations; last bin includes the upper edge."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "hovertemplate": "Center: %{x}<br>Count: %{y}<extra></extra>",
+              "width": [
+                400.0,
+                400.0,
+                400.0000000000001,
+                399.9999999999999,
+                399.9999999999999
+              ],
+              "x": [
+                200.0,
+                600.0000000000001,
+                1000.0,
+                1400.0000000000002,
+                1800.0
+              ],
+              "y": [
+                19,
+                0,
+                0,
+                0,
+                1
+              ],
+              "type": "bar"
+            }
+          ],
+          "layout": {
+            "bargap": 0,
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "histogram: profit"
+            },
+            "xaxis": {
+              "title": {
+                "text": "profit"
+              }
+            },
+            "yaxis": {
+              "title": {
+                "text": "Finite observation count"
+              }
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "box:ed82eb80b3c18bcc18c63d0f21ef3ba7792180da7a96e8c56ddfcf3c6075a556",
+        "chart_type": "box",
+        "title": "box: profit",
+        "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "priority": 20,
+        "x_column": null,
+        "y_column": "profit",
+        "color_column": null,
+        "aggregation": "eda_quartiles_min_max_whiskers",
+        "data_columns": [
+          "profit"
+        ],
+        "evidence": {
+          "semantic_type": "numeric",
+          "finite_count": 20,
+          "missing_count": 0,
+          "is_identifier": false,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "q1": 9.5,
+          "median": 19.0,
+          "q3": 28.5,
+          "excluded_rows": 0
+        },
+        "warnings": [
+          "Whiskers show the full finite min/max, not Tukey fences. Individual points are not rendered."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "boxpoints": false,
+              "lowerfence": [
+                0.0
+              ],
+              "median": [
+                19.0
+              ],
+              "name": "profit",
+              "q1": [
+                9.5
+              ],
+              "q3": [
+                28.5
+              ],
+              "upperfence": [
+                2000.0
+              ],
+              "type": "box"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "box: profit"
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "histogram:d82c19f4fae54aea36066278bad5d18e1ff5c55e70f3f3bab17ba3b21578ae09",
+        "chart_type": "histogram",
+        "title": "histogram: missing",
+        "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "priority": 20,
+        "x_column": "missing",
+        "y_column": null,
+        "color_column": null,
+        "aggregation": "equal_width_histogram_counts",
+        "data_columns": [
+          "missing"
+        ],
+        "evidence": {
+          "semantic_type": "numeric",
+          "finite_count": 10,
+          "missing_count": 10,
+          "is_identifier": false,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "bin_count": 5,
+          "bin_edges": [
+            0.0,
+            1.8,
+            3.6,
+            5.4,
+            7.2,
+            9.0
+          ],
+          "excluded_rows": 10
+        },
+        "warnings": [
+          "Histogram counts use all finite observations; last bin includes the upper edge.",
+          "Missing/nonfinite plotting observations were excluded only from this chart."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 10,
+          "sample_size": 10
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "hovertemplate": "Center: %{x}<br>Count: %{y}<extra></extra>",
+              "width": [
+                1.8,
+                1.8,
+                1.8000000000000007,
+                1.7999999999999996,
+                1.7999999999999996
+              ],
+              "x": [
+                0.9,
+                2.7,
+                4.5,
+                6.300000000000001,
+                8.1
+              ],
+              "y": [
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "type": "bar"
+            }
+          ],
+          "layout": {
+            "bargap": 0,
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "histogram: missing"
+            },
+            "xaxis": {
+              "title": {
+                "text": "missing"
+              }
+            },
+            "yaxis": {
+              "title": {
+                "text": "Finite observation count"
+              }
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "box:62819e418ac336cc21baa4ad60caff20a0aedd62b1757fe8adb20f6e06d80896",
+        "chart_type": "box",
+        "title": "box: missing",
+        "description": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "reason": "Numeric variation with sufficient finite observations supports a distribution view.",
+        "priority": 20,
+        "x_column": null,
+        "y_column": "missing",
+        "color_column": null,
+        "aggregation": "eda_quartiles_min_max_whiskers",
+        "data_columns": [
+          "missing"
+        ],
+        "evidence": {
+          "semantic_type": "numeric",
+          "finite_count": 10,
+          "missing_count": 10,
+          "is_identifier": false,
+          "positive_infinity_count": 0,
+          "negative_infinity_count": 0,
+          "q1": 2.25,
+          "median": 4.5,
+          "q3": 6.75,
+          "excluded_rows": 10
+        },
+        "warnings": [
+          "Whiskers show the full finite min/max, not Tukey fences. Individual points are not rendered.",
+          "Missing/nonfinite plotting observations were excluded only from this chart."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 10,
+          "sample_size": 10
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "boxpoints": false,
+              "lowerfence": [
+                0.0
+              ],
+              "median": [
+                4.5
+              ],
+              "name": "missing",
+              "q1": [
+                2.25
+              ],
+              "q3": [
+                6.75
+              ],
+              "upperfence": [
+                9.0
+              ],
+              "type": "box"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "box: missing"
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "bar:0b06049d3ab2d749acf0650fe009c63c6000377999b77b930f5b53244eacc75e",
+        "chart_type": "bar",
+        "title": "bar: category",
+        "description": "Bounded category frequencies describe a repeated categorical variable.",
+        "reason": "Bounded category frequencies describe a repeated categorical variable.",
+        "priority": 30,
+        "x_column": "category",
+        "y_column": null,
+        "color_column": null,
+        "aggregation": "eda_top_category_counts",
+        "data_columns": [
+          "category"
+        ],
+        "evidence": {
+          "unique_count": 2,
+          "top_category_percentage": 90.0,
+          "displayed_categories": 2,
+          "total_categories": 2,
+          "displayed_observations": 20,
+          "omitted_observations": 0
+        },
+        "warnings": [],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "hovertemplate": "%{text}<br>Count: %{y}<extra></extra>",
+              "text": [
+                "private-category",
+                "other"
+              ],
+              "x": [
+                "category-0",
+                "category-1"
+              ],
+              "y": [
+                18,
+                2
+              ],
+              "type": "bar"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "bar: category"
+            },
+            "xaxis": {
+              "categoryarray": [
+                "category-0",
+                "category-1"
+              ],
+              "categoryorder": "array",
+              "tickmode": "array",
+              "ticktext": [
+                "private-category",
+                "other"
+              ],
+              "tickvals": [
+                "category-0",
+                "category-1"
+              ]
+            },
+            "yaxis": {
+              "title": {
+                "text": "Count"
+              }
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "scatter:e799dbda705909d644c202d4c0cc0d898605e9e9d25119fb1a635fbfefd7ffc0",
+        "chart_type": "scatter",
+        "title": "scatter: amount / profit",
+        "description": "EDA identifies a strong Pearson association; this is not evidence of causality.",
+        "reason": "EDA identifies a strong Pearson association; this is not evidence of causality.",
+        "priority": 40,
+        "x_column": "amount",
+        "y_column": "profit",
+        "color_column": null,
+        "aggregation": null,
+        "data_columns": [
+          "amount",
+          "profit"
+        ],
+        "evidence": {
+          "correlation": 1.0,
+          "correlation_method": "pearson",
+          "pair_count": 20,
+          "threshold": 0.7,
+          "excluded_rows": 0
+        },
+        "warnings": [],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "connectgaps": false,
+              "hovertemplate": "%{x}<br>%{y}<extra></extra>",
+              "mode": "markers",
+              "x": [
+                0.0,
+                1.0,
+                2.0,
+                3.0,
+                4.0,
+                5.0,
+                6.0,
+                7.0,
+                8.0,
+                9.0,
+                10.0,
+                11.0,
+                12.0,
+                13.0,
+                14.0,
+                15.0,
+                16.0,
+                17.0,
+                18.0,
+                1000.0
+              ],
+              "y": [
+                0.0,
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0,
+                14.0,
+                16.0,
+                18.0,
+                20.0,
+                22.0,
+                24.0,
+                26.0,
+                28.0,
+                30.0,
+                32.0,
+                34.0,
+                36.0,
+                2000.0
+              ],
+              "type": "scatter"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "scatter: amount / profit"
+            },
+            "xaxis": {
+              "title": {
+                "text": "amount"
+              }
+            },
+            "yaxis": {
+              "title": {
+                "text": "profit"
+              }
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "line:9443dbff9b55b1676b3525c6bc304b6bdb5e41bc138bd416285899f06b750f68",
+        "chart_type": "line",
+        "title": "line: date / amount",
+        "description": "Native datetimes and a varying numeric measure support an observation-level time view.",
+        "reason": "Native datetimes and a varying numeric measure support an observation-level time view.",
+        "priority": 50,
+        "x_column": "date",
+        "y_column": "amount",
+        "color_column": null,
+        "aggregation": null,
+        "data_columns": [
+          "date",
+          "amount"
+        ],
+        "evidence": {
+          "date_range_seconds": 1641600.0,
+          "finite_count": 20,
+          "duplicate_timestamp_count": 0,
+          "excluded_rows": 0
+        },
+        "warnings": [
+          "Observation-level line; duplicate timestamps retain source order. No trend or seasonality inference."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "connectgaps": false,
+              "hovertemplate": "%{x}<br>%{y}<extra></extra>",
+              "mode": "lines+markers",
+              "x": [
+                "2025-01-01T00:00:00",
+                "2025-01-02T00:00:00",
+                "2025-01-03T00:00:00",
+                "2025-01-04T00:00:00",
+                "2025-01-05T00:00:00",
+                "2025-01-06T00:00:00",
+                "2025-01-07T00:00:00",
+                "2025-01-08T00:00:00",
+                "2025-01-09T00:00:00",
+                "2025-01-10T00:00:00",
+                "2025-01-11T00:00:00",
+                "2025-01-12T00:00:00",
+                "2025-01-13T00:00:00",
+                "2025-01-14T00:00:00",
+                "2025-01-15T00:00:00",
+                "2025-01-16T00:00:00",
+                "2025-01-17T00:00:00",
+                "2025-01-18T00:00:00",
+                "2025-01-19T00:00:00",
+                "2025-01-20T00:00:00"
+              ],
+              "y": [
+                0.0,
+                1.0,
+                2.0,
+                3.0,
+                4.0,
+                5.0,
+                6.0,
+                7.0,
+                8.0,
+                9.0,
+                10.0,
+                11.0,
+                12.0,
+                13.0,
+                14.0,
+                15.0,
+                16.0,
+                17.0,
+                18.0,
+                1000.0
+              ],
+              "type": "scatter"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "line: date / amount"
+            },
+            "xaxis": {
+              "title": {
+                "text": "date"
+              }
+            },
+            "yaxis": {
+              "title": {
+                "text": "amount"
+              }
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "line:d3a7cd1cb9e9b7cfcf9f3a1bd578541220f51db1dfdf598991e30133e2aa7b12",
+        "chart_type": "line",
+        "title": "line: date / profit",
+        "description": "Native datetimes and a varying numeric measure support an observation-level time view.",
+        "reason": "Native datetimes and a varying numeric measure support an observation-level time view.",
+        "priority": 50,
+        "x_column": "date",
+        "y_column": "profit",
+        "color_column": null,
+        "aggregation": null,
+        "data_columns": [
+          "date",
+          "profit"
+        ],
+        "evidence": {
+          "date_range_seconds": 1641600.0,
+          "finite_count": 20,
+          "duplicate_timestamp_count": 0,
+          "excluded_rows": 0
+        },
+        "warnings": [
+          "Observation-level line; duplicate timestamps retain source order. No trend or seasonality inference."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 20,
+          "sample_size": 20
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "connectgaps": false,
+              "hovertemplate": "%{x}<br>%{y}<extra></extra>",
+              "mode": "lines+markers",
+              "x": [
+                "2025-01-01T00:00:00",
+                "2025-01-02T00:00:00",
+                "2025-01-03T00:00:00",
+                "2025-01-04T00:00:00",
+                "2025-01-05T00:00:00",
+                "2025-01-06T00:00:00",
+                "2025-01-07T00:00:00",
+                "2025-01-08T00:00:00",
+                "2025-01-09T00:00:00",
+                "2025-01-10T00:00:00",
+                "2025-01-11T00:00:00",
+                "2025-01-12T00:00:00",
+                "2025-01-13T00:00:00",
+                "2025-01-14T00:00:00",
+                "2025-01-15T00:00:00",
+                "2025-01-16T00:00:00",
+                "2025-01-17T00:00:00",
+                "2025-01-18T00:00:00",
+                "2025-01-19T00:00:00",
+                "2025-01-20T00:00:00"
+              ],
+              "y": [
+                0.0,
+                2.0,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0,
+                14.0,
+                16.0,
+                18.0,
+                20.0,
+                22.0,
+                24.0,
+                26.0,
+                28.0,
+                30.0,
+                32.0,
+                34.0,
+                36.0,
+                2000.0
+              ],
+              "type": "scatter"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "line: date / profit"
+            },
+            "xaxis": {
+              "title": {
+                "text": "date"
+              }
+            },
+            "yaxis": {
+              "title": {
+                "text": "profit"
+              }
+            }
+          }
+        }
+      },
+      {
+        "chart_id": "line:79b15d4ad82c9fced521d6e7ad7ba497c157ee4bbc5dd9c7a5d2ce05e904132c",
+        "chart_type": "line",
+        "title": "line: date / missing",
+        "description": "Native datetimes and a varying numeric measure support an observation-level time view.",
+        "reason": "Native datetimes and a varying numeric measure support an observation-level time view.",
+        "priority": 50,
+        "x_column": "date",
+        "y_column": "missing",
+        "color_column": null,
+        "aggregation": null,
+        "data_columns": [
+          "date",
+          "missing"
+        ],
+        "evidence": {
+          "date_range_seconds": 1641600.0,
+          "finite_count": 10,
+          "duplicate_timestamp_count": 0,
+          "excluded_rows": 10
+        },
+        "warnings": [
+          "Observation-level line; duplicate timestamps retain source order. No trend or seasonality inference.",
+          "Missing/nonfinite plotting observations were excluded only from this chart."
+        ],
+        "sampling": {
+          "sampling_applied": false,
+          "sampling_method": "none",
+          "population_size": 10,
+          "sample_size": 10
+        },
+        "plotly_spec": {
+          "data": [
+            {
+              "connectgaps": false,
+              "hovertemplate": "%{x}<br>%{y}<extra></extra>",
+              "mode": "lines+markers",
+              "x": [
+                "2025-01-11T00:00:00",
+                "2025-01-12T00:00:00",
+                "2025-01-13T00:00:00",
+                "2025-01-14T00:00:00",
+                "2025-01-15T00:00:00",
+                "2025-01-16T00:00:00",
+                "2025-01-17T00:00:00",
+                "2025-01-18T00:00:00",
+                "2025-01-19T00:00:00",
+                "2025-01-20T00:00:00"
+              ],
+              "y": [
+                0.0,
+                1.0,
+                2.0,
+                3.0,
+                4.0,
+                5.0,
+                6.0,
+                7.0,
+                8.0,
+                9.0
+              ],
+              "type": "scatter"
+            }
+          ],
+          "layout": {
+            "showlegend": false,
+            "template": {
+              "data": {
+                "scatter": [
+                  {
+                    "type": "scatter"
+                  }
+                ]
+              }
+            },
+            "title": {
+              "text": "line: date / missing"
+            },
+            "xaxis": {
+              "title": {
+                "text": "date"
+              }
+            },
+            "yaxis": {
+              "title": {
+                "text": "missing"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "generated_chart_count": 12,
+    "omitted_charts": [
+      {
+        "chart_type": null,
+        "data_columns": [
+          "customer_id"
+        ],
+        "reason": "identifier_excluded"
+      },
+      {
+        "chart_type": null,
+        "data_columns": [
+          "notes"
+        ],
+        "reason": "unsupported_semantic_type"
+      }
+    ],
+    "omitted_chart_count": 2,
+    "omitted_details_truncated": 0,
+    "configuration": {
+      "max_total_charts": 30,
+      "max_numeric_distribution_charts": 10,
+      "max_categorical_charts": 10,
+      "max_scatter_charts": 10,
+      "max_datetime_charts": 10,
+      "max_missingness_columns": 30,
+      "top_n_categories": 10,
+      "max_categories": 20,
+      "max_label_length": 64,
+      "strong_correlation_threshold": 0.7,
+      "max_scatter_points": 5000,
+      "min_histogram_bins": 5,
+      "max_histogram_bins": 50,
+      "max_line_points": 5000,
+      "max_numeric_measures_per_datetime": 5,
+      "max_omitted_charts": 100,
+      "minimum_observations": 3,
+      "maximum_missing_percentage": 80.0,
+      "near_unique_ratio": 0.9
+    },
+    "summary": "Generated 12 bounded charts from supplied data; 2 considered chart items omitted. No cleaning or interpretation was performed."
+  },
+  "insights": {
+    "dataset_id": "00000000-0000-0000-0000-00000000007b",
+    "source": "supplied",
+    "row_count": 20,
+    "column_count": 7,
+    "insights": [
+      {
+        "insight_id": "missingness:0cf2f9b6b98a1349af31633bdbb7a22a8ec4c49ddf2614b92d0e409b41f2f5b3",
+        "insight_type": "missingness",
+        "severity": "important",
+        "title": "Missingness",
+        "summary": "The column has 50.0% missing values (10 observations).",
+        "detailed_explanation": "The column has 50.0% missing values (10 observations). Analyses requiring complete observations may be affected. The cause is unknown.",
+        "columns": [
+          "missing"
+        ],
+        "evidence": {
+          "metric": "missing_percentage",
+          "value": 50.0,
+          "missing_count": 10,
+          "threshold": 20.0
+        },
+        "source": "eda.missingness",
+        "evidence_strength": "direct",
+        "warnings": [
+          "Analyses requiring complete observations may be affected. The cause is unknown."
+        ],
+        "visualization_ids": [
+          "missingness_bar:d37914c50d4deb6cb0f8fafb8733abb0a8b568e62dd14a186bc06f832b373ef2"
+        ],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "outlier:8d0bcf23335aea03482d8d729721d28605c3e1917c87d081069362edc6a7a23e",
+        "insight_type": "outlier",
+        "severity": "warning",
+        "title": "Outlier",
+        "summary": "There are 1 finite observations beyond the IQR-based bounds.",
+        "detailed_explanation": "There are 1 finite observations beyond the IQR-based bounds. These observations may be legitimate; they are not confirmed errors.",
+        "columns": [
+          "amount"
+        ],
+        "evidence": {
+          "metric": "iqr_outlier_count",
+          "value": 1,
+          "percentage": 5.0,
+          "finite_count": 20,
+          "lower_fence": -9.500000000000004,
+          "upper_fence": 28.500000000000004,
+          "multiplier": 1.5,
+          "method": "iqr"
+        },
+        "source": "eda.numeric_analysis.outliers",
+        "evidence_strength": "direct",
+        "warnings": [
+          "These observations may be legitimate; they are not confirmed errors."
+        ],
+        "visualization_ids": [
+          "box:8c50848d812047ba49d864a0793f0a0067dccfb02c662dd85ac556a83e8ec2a2"
+        ],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "outlier:b64522f5af8ed808e68b297e8938a9d62cf4377707814481c365cf55df9a6e9f",
+        "insight_type": "outlier",
+        "severity": "warning",
+        "title": "Outlier",
+        "summary": "There are 1 finite observations beyond the IQR-based bounds.",
+        "detailed_explanation": "There are 1 finite observations beyond the IQR-based bounds. These observations may be legitimate; they are not confirmed errors.",
+        "columns": [
+          "profit"
+        ],
+        "evidence": {
+          "metric": "iqr_outlier_count",
+          "value": 1,
+          "percentage": 5.0,
+          "finite_count": 20,
+          "lower_fence": -19.000000000000007,
+          "upper_fence": 57.00000000000001,
+          "multiplier": 1.5,
+          "method": "iqr"
+        },
+        "source": "eda.numeric_analysis.outliers",
+        "evidence_strength": "direct",
+        "warnings": [
+          "These observations may be legitimate; they are not confirmed errors."
+        ],
+        "visualization_ids": [
+          "box:ed82eb80b3c18bcc18c63d0f21ef3ba7792180da7a96e8c56ddfcf3c6075a556"
+        ],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "cardinality:ff32f2290c5d475fa5ec690f4c24710e3df7673ab01e3335ffdc48cac052ad6e",
+        "insight_type": "cardinality",
+        "severity": "info",
+        "title": "Cardinality",
+        "summary": "High-cardinality field: 20 distinct non-null values (100.0%).",
+        "detailed_explanation": "High-cardinality field: 20 distinct non-null values (100.0%). This is the profiler's classification; cardinality alone is not a defect.",
+        "columns": [
+          "amount"
+        ],
+        "evidence": {
+          "metric": "unique_percentage",
+          "value": 100.0,
+          "unique_count": 20,
+          "non_null_count": 20,
+          "semantic_type": "numeric",
+          "potential_identifier": false,
+          "high_cardinality": true
+        },
+        "source": "profile.columns",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the profiler's classification; cardinality alone is not a defect."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "cardinality:721124f4fe43ae6a68d5630ee47f54fde325f6113678b1fdf61cf8bb301b53de",
+        "insight_type": "cardinality",
+        "severity": "info",
+        "title": "Cardinality",
+        "summary": "Identifier: 20 distinct non-null values (100.0%).",
+        "detailed_explanation": "Identifier: 20 distinct non-null values (100.0%). This is the profiler's classification; cardinality alone is not a defect.",
+        "columns": [
+          "customer_id"
+        ],
+        "evidence": {
+          "metric": "unique_percentage",
+          "value": 100.0,
+          "unique_count": 20,
+          "non_null_count": 20,
+          "semantic_type": "identifier",
+          "potential_identifier": true,
+          "high_cardinality": true
+        },
+        "source": "profile.columns",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the profiler's classification; cardinality alone is not a defect."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "cardinality:4e75f67eb8fc8cbd7091aafe4cd1be4fa342d63ce95a5a0d7eae6a9c0af43dd9",
+        "insight_type": "cardinality",
+        "severity": "info",
+        "title": "Cardinality",
+        "summary": "High-cardinality field: 20 distinct non-null values (100.0%).",
+        "detailed_explanation": "High-cardinality field: 20 distinct non-null values (100.0%). This is the profiler's classification; cardinality alone is not a defect.",
+        "columns": [
+          "date"
+        ],
+        "evidence": {
+          "metric": "unique_percentage",
+          "value": 100.0,
+          "unique_count": 20,
+          "non_null_count": 20,
+          "semantic_type": "datetime",
+          "potential_identifier": false,
+          "high_cardinality": true
+        },
+        "source": "profile.columns",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the profiler's classification; cardinality alone is not a defect."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "cardinality:9234d7a026cda625719a7bb4751e0717452334880a38e959d83aab430b826ff6",
+        "insight_type": "cardinality",
+        "severity": "info",
+        "title": "Cardinality",
+        "summary": "High-cardinality field: 20 distinct non-null values (100.0%).",
+        "detailed_explanation": "High-cardinality field: 20 distinct non-null values (100.0%). This is the profiler's classification; cardinality alone is not a defect.",
+        "columns": [
+          "profit"
+        ],
+        "evidence": {
+          "metric": "unique_percentage",
+          "value": 100.0,
+          "unique_count": 20,
+          "non_null_count": 20,
+          "semantic_type": "numeric",
+          "potential_identifier": false,
+          "high_cardinality": true
+        },
+        "source": "profile.columns",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the profiler's classification; cardinality alone is not a defect."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "categorical:c18f11715869eba93d05333c12ef46caebfd5d636e44a22a998130c6f4a10d9c",
+        "insight_type": "categorical",
+        "severity": "info",
+        "title": "Categorical",
+        "summary": "The largest category represents 90.0% of non-null observations.",
+        "detailed_explanation": "The largest category represents 90.0% of non-null observations. The observed concentration does not establish business meaning or its cause.",
+        "columns": [
+          "category"
+        ],
+        "evidence": {
+          "metric": "top_category_percentage",
+          "value": 90.0,
+          "unique_count": 2,
+          "non_null_count": 20,
+          "threshold": 80
+        },
+        "source": "eda.categorical_analysis",
+        "evidence_strength": "direct",
+        "warnings": [
+          "The observed concentration does not establish business meaning or its cause."
+        ],
+        "visualization_ids": [
+          "bar:0b06049d3ab2d749acf0650fe009c63c6000377999b77b930f5b53244eacc75e"
+        ],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "correlation:062cd07f0cfb96592731e6d0ff5f7f67ec5c73abe75e11857accd26bd03d3a4b",
+        "insight_type": "correlation",
+        "severity": "info",
+        "title": "Correlation",
+        "summary": "The columns have a strong Pearson correlation (r = 1.0).",
+        "detailed_explanation": "The columns have a strong Pearson correlation (r = 1.0). This describes association and does not establish causation.",
+        "columns": [
+          "amount",
+          "profit"
+        ],
+        "evidence": {
+          "metric": "pearson_correlation",
+          "value": 1.0,
+          "absolute_correlation": 1.0,
+          "method": "pearson",
+          "pair_count": 20,
+          "threshold": 0.7
+        },
+        "source": "eda.correlations.strong_pairs",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This describes association and does not establish causation."
+        ],
+        "visualization_ids": [
+          "scatter:e799dbda705909d644c202d4c0cc0d898605e9e9d25119fb1a635fbfefd7ffc0"
+        ],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "data_quality:a9ac481bc2c8965d7cb9cb5b308d11ae8172c58cdc2d6bb94fd5be58dcfcd8d5",
+        "insight_type": "data_quality",
+        "severity": "info",
+        "title": "Data quality",
+        "summary": "The existing completeness quality score is 92.86/100.",
+        "detailed_explanation": "The existing completeness quality score is 92.86/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+        "columns": [],
+        "evidence": {
+          "metric": "dimension_score",
+          "dimension": "completeness",
+          "value": 92.86,
+          "status": "excellent",
+          "issue_count": 1
+        },
+        "source": "quality.dimensions",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "data_quality:eafec16fd972fd0730414c29f382d026b64c8535c3046aa3f35d7a6060351262",
+        "insight_type": "data_quality",
+        "severity": "info",
+        "title": "Data quality",
+        "summary": "The existing consistency quality score is 100.0/100.",
+        "detailed_explanation": "The existing consistency quality score is 100.0/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+        "columns": [],
+        "evidence": {
+          "metric": "dimension_score",
+          "dimension": "consistency",
+          "value": 100.0,
+          "status": "excellent",
+          "issue_count": 4
+        },
+        "source": "quality.dimensions",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "data_quality:eecd9b70816af1ed11fe6e7c1ec8b05e4446180111f54d5df4b040b6cef4adee",
+        "insight_type": "data_quality",
+        "severity": "info",
+        "title": "Data quality",
+        "summary": "The existing outlier_health quality score is 96.0/100.",
+        "detailed_explanation": "The existing outlier_health quality score is 96.0/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+        "columns": [],
+        "evidence": {
+          "metric": "dimension_score",
+          "dimension": "outlier_health",
+          "value": 96.0,
+          "status": "excellent",
+          "issue_count": 2
+        },
+        "source": "quality.dimensions",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "data_quality:9f58fcac48825597485512a5a5e5635ad2d101518506038c7a3062018f50c054",
+        "insight_type": "data_quality",
+        "severity": "info",
+        "title": "Data quality",
+        "summary": "The existing uniqueness quality score is 100.0/100.",
+        "detailed_explanation": "The existing uniqueness quality score is 100.0/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+        "columns": [],
+        "evidence": {
+          "metric": "dimension_score",
+          "dimension": "uniqueness",
+          "value": 100.0,
+          "status": "excellent",
+          "issue_count": 1
+        },
+        "source": "quality.dimensions",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "data_quality:73ddce7a889397be1c218ea554578e2a1da5eb1b47c0262d76a09e0b14594e39",
+        "insight_type": "data_quality",
+        "severity": "info",
+        "title": "Data quality",
+        "summary": "The existing validity quality score is 100.0/100.",
+        "detailed_explanation": "The existing validity quality score is 100.0/100. This is the Phase 3 heuristic score; unassessed properties remain unknown.",
+        "columns": [],
+        "evidence": {
+          "metric": "dimension_score",
+          "dimension": "validity",
+          "value": 100.0,
+          "status": "excellent",
+          "issue_count": 0
+        },
+        "source": "quality.dimensions",
+        "evidence_strength": "direct",
+        "warnings": [
+          "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+        ],
+        "visualization_ids": [],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "distribution:9723acaa32da4999dd386bc6bc7b94deb36c2b9e422ae4809e038c4f16dd74b1",
+        "insight_type": "distribution",
+        "severity": "info",
+        "title": "Distribution",
+        "summary": "The observed distribution is classified as right_skewed.",
+        "detailed_explanation": "The observed distribution is classified as right_skewed. This EDA descriptor does not establish normality or statistical significance.",
+        "columns": [
+          "amount"
+        ],
+        "evidence": {
+          "metric": "distribution_shape",
+          "value": "right_skewed",
+          "skewness": 4.467585765299951,
+          "finite_count": 20,
+          "threshold": 0.5
+        },
+        "source": "eda.numeric_analysis",
+        "evidence_strength": "derived",
+        "warnings": [
+          "This EDA descriptor does not establish normality or statistical significance."
+        ],
+        "visualization_ids": [
+          "box:8c50848d812047ba49d864a0793f0a0067dccfb02c662dd85ac556a83e8ec2a2",
+          "histogram:0fb3f1123a66adb975fd6a247407fe05cad53b5165fb730d21c4b20e38f83268"
+        ],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "distribution:bd850835f5377b8ab47ac5e15b6b4a801afe8823e748c2e22c1ced05b64de43e",
+        "insight_type": "distribution",
+        "severity": "info",
+        "title": "Distribution",
+        "summary": "The observed distribution is classified as approximately_symmetric.",
+        "detailed_explanation": "The observed distribution is classified as approximately_symmetric. This EDA descriptor does not establish normality or statistical significance.",
+        "columns": [
+          "missing"
+        ],
+        "evidence": {
+          "metric": "distribution_shape",
+          "value": "approximately_symmetric",
+          "skewness": -1.0125771241400219e-16,
+          "finite_count": 10,
+          "threshold": 0.5
+        },
+        "source": "eda.numeric_analysis",
+        "evidence_strength": "derived",
+        "warnings": [
+          "This EDA descriptor does not establish normality or statistical significance."
+        ],
+        "visualization_ids": [
+          "box:62819e418ac336cc21baa4ad60caff20a0aedd62b1757fe8adb20f6e06d80896",
+          "histogram:d82c19f4fae54aea36066278bad5d18e1ff5c55e70f3f3bab17ba3b21578ae09"
+        ],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "distribution:de0403a532672d98448aea1150fd1f617194ee9f46c14b8119364ce26d84bd6a",
+        "insight_type": "distribution",
+        "severity": "info",
+        "title": "Distribution",
+        "summary": "The observed distribution is classified as right_skewed.",
+        "detailed_explanation": "The observed distribution is classified as right_skewed. This EDA descriptor does not establish normality or statistical significance.",
+        "columns": [
+          "profit"
+        ],
+        "evidence": {
+          "metric": "distribution_shape",
+          "value": "right_skewed",
+          "skewness": 4.467585765299951,
+          "finite_count": 20,
+          "threshold": 0.5
+        },
+        "source": "eda.numeric_analysis",
+        "evidence_strength": "derived",
+        "warnings": [
+          "This EDA descriptor does not establish normality or statistical significance."
+        ],
+        "visualization_ids": [
+          "box:ed82eb80b3c18bcc18c63d0f21ef3ba7792180da7a96e8c56ddfcf3c6075a556",
+          "histogram:0a93063834142f062185000e35dd25228a7786584a3b817c0008f6d4249ec5ac"
+        ],
+        "llm_generated": false
+      },
+      {
+        "insight_id": "temporal:44c38ff43f2b28774d07d8c6aca90e5e287c486abe07796a51e71071bf11d863",
+        "insight_type": "temporal",
+        "severity": "info",
+        "title": "Temporal",
+        "summary": "Native datetime observations cover 1641600.0 seconds.",
+        "detailed_explanation": "Native datetime observations cover 1641600.0 seconds. Coverage alone does not establish a trend, seasonality, or future behavior.",
+        "columns": [
+          "date"
+        ],
+        "evidence": {
+          "metric": "date_range_seconds",
+          "value": 1641600.0,
+          "minimum_datetime": "2025-01-01T00:00:00",
+          "maximum_datetime": "2025-01-20T00:00:00",
+          "count": 20
+        },
+        "source": "eda.datetime_analysis",
+        "evidence_strength": "direct",
+        "warnings": [
+          "Coverage alone does not establish a trend, seasonality, or future behavior."
+        ],
+        "visualization_ids": [
+          "line:79b15d4ad82c9fced521d6e7ad7ba497c157ee4bbc5dd9c7a5d2ce05e904132c",
+          "line:9443dbff9b55b1676b3525c6bc304b6bdb5e41bc138bd416285899f06b750f68",
+          "line:d3a7cd1cb9e9b7cfcf9f3a1bd578541220f51db1dfdf598991e30133e2aa7b12"
+        ],
+        "llm_generated": false
+      }
+    ],
+    "summary": "18 evidence-grounded descriptive insights; no data was changed.",
+    "configuration": {
+      "max_total": 30,
+      "max_missingness": 10,
+      "max_distribution": 10,
+      "max_outlier": 10,
+      "max_correlation": 10,
+      "max_categorical": 10,
+      "max_temporal": 10,
+      "max_quality": 10,
+      "max_cardinality": 10,
+      "llm_enabled": false,
+      "llm_model": "",
+      "llm_timeout_seconds": 30.0,
+      "llm_max_evidence_items": 30,
+      "llm_max_output_tokens": 4096
+    },
+    "generation_metadata": {
+      "version": "phase8-v1",
+      "llm_status": "disabled",
+      "llm_overlay_count": 0,
+      "llm_deferred_count": 0
+    },
+    "warnings": [],
+    "generated_insight_count": 18,
+    "omitted_insight_count": 0,
+    "omitted_by_type": {}
+  },
+  "summary": "The supplied dataset contains 20 rows and 7 columns. Quality status: excellent. 1 columns contain missing values. 0 cleaning actions proposed; 0 actions recorded as executed. 12 charts and 18 insights included. 21 warnings listed; 0 additional warnings omitted.",
+  "warnings": [
+    {
+      "category": "analysis_omitted",
+      "source": "eda",
+      "code": "identifier_protection",
+      "message": "A correlation column was excluded: identifier_protection"
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "eda",
+      "code": "semantic_type:categorical",
+      "message": "A correlation column was excluded: semantic_type:categorical"
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "eda",
+      "code": "semantic_type:datetime",
+      "message": "A correlation column was excluded: semantic_type:datetime"
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "eda",
+      "code": "semantic_type:text",
+      "message": "A correlation column was excluded: semantic_type:text"
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "insights",
+      "code": "interpretation_caveat",
+      "message": "Analyses requiring complete observations may be affected. The cause is unknown."
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "insights",
+      "code": "interpretation_caveat",
+      "message": "Coverage alone does not establish a trend, seasonality, or future behavior."
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "insights",
+      "code": "interpretation_caveat",
+      "message": "The observed concentration does not establish business meaning or its cause."
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "insights",
+      "code": "interpretation_caveat",
+      "message": "These observations may be legitimate; they are not confirmed errors."
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "insights",
+      "code": "interpretation_caveat",
+      "message": "This EDA descriptor does not establish normality or statistical significance."
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "insights",
+      "code": "interpretation_caveat",
+      "message": "This describes association and does not establish causation."
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "insights",
+      "code": "interpretation_caveat",
+      "message": "This is the Phase 3 heuristic score; unassessed properties remain unknown."
+    },
+    {
+      "category": "analysis_omitted",
+      "source": "insights",
+      "code": "interpretation_caveat",
+      "message": "This is the profiler's classification; cardinality alone is not a defect."
+    },
+    {
+      "category": "data_quality",
+      "source": "quality",
+      "code": "missing_values:column:missing",
+      "message": "Column \"missing\" has 10 missing values (50.00%)."
+    },
+    {
+      "category": "data_quality",
+      "source": "quality",
+      "code": "potential_statistical_outliers:column:amount",
+      "message": "Column \"amount\" has 1 potential statistical outliers (5.00% of assessed finite values) outside 1.5×IQR fences. Prevalence warrants particular review. These observations may be legitimate, especially in skewed distributions."
+    },
+    {
+      "category": "data_quality",
+      "source": "quality",
+      "code": "potential_statistical_outliers:column:profit",
+      "message": "Column \"profit\" has 1 potential statistical outliers (5.00% of assessed finite values) outside 1.5×IQR fences. Prevalence warrants particular review. These observations may be legitimate, especially in skewed distributions."
+    },
+    {
+      "category": "insufficient_data",
+      "source": "cleaning_execution",
+      "code": "artifact_not_supplied",
+      "message": "cleaning_execution: artifact_not_supplied."
+    },
+    {
+      "category": "visualization_omitted",
+      "source": "visualizations",
+      "code": "chart_warning",
+      "message": "Histogram counts use all finite observations; last bin includes the upper edge."
+    },
+    {
+      "category": "visualization_omitted",
+      "source": "visualizations",
+      "code": "chart_warning",
+      "message": "Missing/nonfinite plotting observations were excluded only from this chart."
+    },
+    {
+      "category": "visualization_omitted",
+      "source": "visualizations",
+      "code": "chart_warning",
+      "message": "Observation-level line; duplicate timestamps retain source order. No trend or seasonality inference."
+    },
+    {
+      "category": "visualization_omitted",
+      "source": "visualizations",
+      "code": "chart_warning",
+      "message": "Whiskers show the full finite min/max, not Tukey fences. Individual points are not rendered."
+    },
+    {
+      "category": "visualization_omitted",
+      "source": "visualizations",
+      "code": "charts_omitted",
+      "message": "2 chart candidates were omitted."
+    }
+  ],
+  "limitations": [
+    {
+      "code": "causal_inference_not_performed",
+      "description": "Associations do not establish causation."
+    },
+    {
+      "code": "forecasting_not_performed",
+      "description": "No future behavior was predicted."
+    },
+    {
+      "code": "statistical_significance_not_performed",
+      "description": "No significance or normality tests were performed."
+    },
+    {
+      "code": "seasonality_analysis_not_performed",
+      "description": "Datetime coverage does not establish seasonality."
+    },
+    {
+      "code": "grouped_relationship_analysis_not_performed",
+      "description": "Grouped numeric comparisons remain deferred."
+    },
+    {
+      "code": "raw_text_nlp_not_performed",
+      "description": "Text summaries describe lengths, not text meaning."
+    }
+  ],
+  "metadata": {
+    "section_order": [
+      "dataset",
+      "schema_profile",
+      "quality",
+      "cleaning",
+      "eda",
+      "visualizations",
+      "insights",
+      "summary",
+      "warnings",
+      "limitations"
+    ],
+    "generated_from": [
+      "profile",
+      "quality",
+      "cleaning_plan",
+      "eda",
+      "visualizations",
+      "insights"
+    ],
+    "availability": [
+      {
+        "section": "profile",
+        "status": "available",
+        "reason": null
+      },
+      {
+        "section": "quality",
+        "status": "available",
+        "reason": null
+      },
+      {
+        "section": "cleaning_plan",
+        "status": "available",
+        "reason": null
+      },
+      {
+        "section": "cleaning_execution",
+        "status": "not_available",
+        "reason": "artifact_not_supplied"
+      },
+      {
+        "section": "eda",
+        "status": "available",
+        "reason": null
+      },
+      {
+        "section": "visualizations",
+        "status": "available",
+        "reason": null
+      },
+      {
+        "section": "insights",
+        "status": "available",
+        "reason": null
+      }
+    ],
+    "engine_versions": {
+      "profile": "phase2-v1",
+      "quality": "phase3-v1",
+      "cleaning_plan": "1.0",
+      "eda": "phase6-v1",
+      "visualizations": "phase7-v1",
+      "insights": "phase8-v1"
+    },
+    "configuration": {
+      "profile": {
+        "top_n": 10,
+        "category_label_max_length": 64,
+        "categorical_max_unique": 20,
+        "categorical_max_ratio": 0.2,
+        "high_cardinality_min_unique": 20,
+        "high_cardinality_min_ratio": 0.9,
+        "identifier_min_non_null": 3,
+        "identifier_min_unique_ratio": 0.98,
+        "identifier_min_non_null_ratio": 0.95,
+        "text_length_threshold": 80
+      },
+      "eda": {
+        "top_n_categories": 10,
+        "max_correlation_columns": 100,
+        "minimum_correlation_pairs": 3,
+        "strong_correlation_threshold": 0.7,
+        "symmetric_skewness_threshold": 0.5,
+        "dominant_category_percentage": 80.0
+      },
+      "visualizations": {
+        "max_total_charts": 30,
+        "max_numeric_distribution_charts": 10,
+        "max_categorical_charts": 10,
+        "max_scatter_charts": 10,
+        "max_datetime_charts": 10,
+        "max_missingness_columns": 30,
+        "top_n_categories": 10,
+        "max_categories": 20,
+        "max_label_length": 64,
+        "strong_correlation_threshold": 0.7,
+        "max_scatter_points": 5000,
+        "min_histogram_bins": 5,
+        "max_histogram_bins": 50,
+        "max_line_points": 5000,
+        "max_numeric_measures_per_datetime": 5,
+        "max_omitted_charts": 100,
+        "minimum_observations": 3,
+        "maximum_missing_percentage": 80.0,
+        "near_unique_ratio": 0.9
+      },
+      "insights": {
+        "max_total": 30,
+        "max_missingness": 10,
+        "max_distribution": 10,
+        "max_outlier": 10,
+        "max_correlation": 10,
+        "max_categorical": 10,
+        "max_temporal": 10,
+        "max_quality": 10,
+        "max_cardinality": 10,
+        "llm_enabled": false,
+        "llm_model": "",
+        "llm_timeout_seconds": 30.0,
+        "llm_max_evidence_items": 30,
+        "llm_max_output_tokens": 4096
+      }
+    },
+    "omitted_warning_count": 0,
+    "report_options": {
+      "max_schema_columns": 100,
+      "max_warnings": 100
+    },
+    "timestamp_policy": "generated_at_excluded_from_content_identity"
+  }
+}

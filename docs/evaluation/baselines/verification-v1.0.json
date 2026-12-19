@@ -1,0 +1,59 @@
+{
+  "evaluation_version": "1.0",
+  "baseline_run_id": "74dfcb2b-c3ef-445d-87e9-2bc0b333da83",
+  "corpus_sha256": "7bf22b1ef905fc02feb7345d6cc40d0523490e636ec4d4c3510c9be4f9a882d3",
+  "backend_tests": {
+    "passed": 784,
+    "evaluation_tests_included": 25,
+    "existing_tests": 759
+  },
+  "coverage": {
+    "covered_lines": 5186,
+    "num_statements": 5316,
+    "percent_covered": 96.60179640718563,
+    "percent_covered_display": "97",
+    "missing_lines": 130,
+    "excluded_lines": 28,
+    "percent_statements_covered": 97.55455229495861,
+    "percent_statements_covered_display": "98",
+    "num_branches": 1364,
+    "num_partial_branches": 83,
+    "covered_branches": 1267,
+    "missing_branches": 97,
+    "percent_branches_covered": 92.88856304985337,
+    "percent_branches_covered_display": "93"
+  },
+  "frontend_tests": {
+    "passed": 140,
+    "files": 12
+  },
+  "playwright": {
+    "passed": 15,
+    "viewports": [
+      "desktop",
+      "tablet",
+      "mobile"
+    ],
+    "chromium_executable": "chromium-1234/chrome-win64/chrome.exe"
+  },
+  "checks": {
+    "ruff": "pass",
+    "python_format": "pass",
+    "mypy": "pass",
+    "frontend_lint": "pass",
+    "frontend_typecheck": "pass",
+    "frontend_format": "pass",
+    "production_build": "pass"
+  },
+  "production_proxy_restored": "http://127.0.0.1:8000",
+  "test_servers_stopped": true,
+  "warnings": [
+    "Existing Starlette httpx deprecation",
+    "Existing AnyIO BlockingPortal alias deprecation",
+    "Playwright browser revision absent; used installed Chromium via explicit executable override"
+  ],
+  "initial_environment_failures_resolved": [
+    "pytest system temporary-directory permissions: used workspace basetemp",
+    "Playwright missing default Chromium revision: used installed browser"
+  ]
+}

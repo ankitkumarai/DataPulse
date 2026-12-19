@@ -1,0 +1,224 @@
+{
+  "dataset_id": "72ee1910-f449-4ee0-8b15-b25e3e97ec27",
+  "plan_version": "1.0",
+  "profile_rule_version": "phase2-v1",
+  "quality_rule_version": "phase3-v1",
+  "actions": [
+    {
+      "action_id": "missing:cf38d95c9c6b1d9d5125c04d41a54df57727ef4cfb3f5116a602fe2b25115c13",
+      "rule_id": "missing",
+      "operation_type": "impute_numeric",
+      "column_name": "amount",
+      "parameters": {
+        "strategy": "median"
+      },
+      "decision": "apply",
+      "reason": "Low missingness (1.00%) with at least 20 observations supports deterministic median imputation in this non-identifier column.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "missing_count",
+          "value": 1,
+          "threshold": null
+        },
+        {
+          "source": "profile",
+          "metric": "missing_percentage",
+          "value": 1.0,
+          "threshold": 5.0
+        },
+        {
+          "source": "profile",
+          "metric": "non_null_count",
+          "value": 99,
+          "threshold": 20
+        },
+        {
+          "source": "profile",
+          "metric": "semantic_type",
+          "value": "numeric",
+          "threshold": null
+        },
+        {
+          "source": "policy",
+          "metric": "abstain_missing_percentage",
+          "value": 50.0,
+          "threshold": null
+        },
+        {
+          "source": "profile",
+          "metric": "finite_median_available",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "source": "profile",
+          "metric": "infinity_count",
+          "value": 0,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "high_cardinality_context:column:amount",
+        "missing_values:column:amount"
+      ],
+      "priority": 30
+    },
+    {
+      "action_id": "whitespace:11a62c23412b77477a71481aa2dc7323bcc61d076c8449076c4c58a8356c1bb1",
+      "rule_id": "whitespace",
+      "operation_type": "normalize_whitespace",
+      "column_name": "city",
+      "parameters": {},
+      "decision": "apply",
+      "reason": "Observed outer whitespace can be trimmed without changing case, punctuation, or internal spacing.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "outer_whitespace_count",
+          "value": 50,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [],
+      "priority": 40
+    }
+  ],
+  "review_items": [
+    {
+      "action_id": "constant:96f6549c6b97a641e4d1099e39ebf966e649de64f5bf8274d27afad33541e702",
+      "rule_id": "constant",
+      "operation_type": "drop_constant_columns",
+      "column_name": "constant",
+      "parameters": {
+        "columns": [
+          "constant"
+        ]
+      },
+      "decision": "review",
+      "reason": "A constant may be a business attribute, join field, or placeholder; review before changing schema.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "unique_count",
+          "value": 1,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "constant_column:column:constant"
+      ],
+      "priority": 50
+    },
+    {
+      "action_id": "all_null:2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
+      "rule_id": "all_null",
+      "operation_type": "drop_all_null_columns",
+      "column_name": "empty",
+      "parameters": {
+        "columns": [
+          "empty"
+        ]
+      },
+      "decision": "review",
+      "reason": "Column contains no observed values, but dropping it changes the dataset schema.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "missing_percentage",
+          "value": 100.0,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "all_null_column:column:empty"
+      ],
+      "priority": 50
+    }
+  ],
+  "abstentions": [
+    {
+      "action_id": "identifier:1e38d67dbe8f47d244e0ba9ff270b34e68b87c5bb5eac86ceb6447f6b4a0c40c",
+      "rule_id": "identifier",
+      "operation_type": null,
+      "column_name": "customer_id",
+      "parameters": {},
+      "decision": "abstain",
+      "reason": "Potential identifier detected; transformations or synthesized values could break referential identity.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "is_potential_identifier",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "source": "profile",
+          "metric": "identifier_signals",
+          "value": "high_uniqueness,integer_sequence,name",
+          "threshold": null
+        },
+        {
+          "source": "profile",
+          "metric": "missing_count",
+          "value": 0,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "potential_identifier:column:customer_id"
+      ],
+      "priority": 0
+    },
+    {
+      "action_id": "undefined_imputation:2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
+      "rule_id": "undefined_imputation",
+      "operation_type": null,
+      "column_name": "empty",
+      "parameters": {},
+      "decision": "abstain",
+      "reason": "No observed values exist; neither a median nor a mode can be inferred without inventing values.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "non_null_count",
+          "value": 0,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "all_null_column:column:empty"
+      ],
+      "priority": 30
+    },
+    {
+      "action_id": "cardinality:cf38d95c9c6b1d9d5125c04d41a54df57727ef4cfb3f5116a602fe2b25115c13",
+      "rule_id": "cardinality",
+      "operation_type": null,
+      "column_name": "amount",
+      "parameters": {},
+      "decision": "abstain",
+      "reason": "High cardinality alone is not bad data; no encoding, bucketing, or removal is proposed.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "is_high_cardinality",
+          "value": true,
+          "threshold": null
+        },
+        {
+          "source": "profile",
+          "metric": "unique_count",
+          "value": 99,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "high_cardinality_context:column:amount",
+        "missing_values:column:amount"
+      ],
+      "priority": 80
+    }
+  ],
+  "summary": "2 actions eligible for explicit execution, 2 items require review, and 3 abstentions. Identifiers are protected. No transformations were executed."
+}

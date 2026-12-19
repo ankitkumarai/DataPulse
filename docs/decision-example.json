@@ -1,0 +1,117 @@
+{
+  "dataset_id": "8062bfb4-5da8-4fa3-8349-b29afc914685",
+  "plan_version": "1.0",
+  "profile_rule_version": "phase2-v1",
+  "quality_rule_version": "phase3-v1",
+  "actions": [
+    {
+      "action_id": "whitespace:11a62c23412b77477a71481aa2dc7323bcc61d076c8449076c4c58a8356c1bb1",
+      "rule_id": "whitespace",
+      "operation_type": "normalize_whitespace",
+      "column_name": "city",
+      "parameters": {},
+      "decision": "apply",
+      "reason": "Observed outer whitespace can be trimmed without changing case, punctuation, or internal spacing.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "outer_whitespace_count",
+          "value": 1,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "potential_category_fragmentation:column:city"
+      ],
+      "priority": 40
+    }
+  ],
+  "review_items": [
+    {
+      "action_id": "duplicates:dataset",
+      "rule_id": "duplicates",
+      "operation_type": "remove_duplicates",
+      "column_name": null,
+      "parameters": {
+        "keep": "first"
+      },
+      "decision": "review",
+      "reason": "Removing at least 5% of rows could be substantial; verify whether repeated observations are intentional.",
+      "evidence": [
+        {
+          "source": "quality",
+          "metric": "duplicate_row_percentage",
+          "value": 25.0,
+          "threshold": 5.0
+        },
+        {
+          "source": "quality",
+          "metric": "duplicate_row_count",
+          "value": 1,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "duplicate_rows:dataset"
+      ],
+      "priority": 10
+    }
+  ],
+  "abstentions": [
+    {
+      "action_id": "identifier:1e38d67dbe8f47d244e0ba9ff270b34e68b87c5bb5eac86ceb6447f6b4a0c40c",
+      "rule_id": "identifier",
+      "operation_type": null,
+      "column_name": "customer_id",
+      "parameters": {},
+      "decision": "abstain",
+      "reason": "Potential identifier detected; transformations or synthesized values could break referential identity.",
+      "evidence": [
+        {
+          "source": "profile",
+          "metric": "is_potential_identifier",
+          "value": false,
+          "threshold": null
+        },
+        {
+          "source": "profile",
+          "metric": "identifier_signals",
+          "value": "name",
+          "threshold": null
+        },
+        {
+          "source": "profile",
+          "metric": "missing_count",
+          "value": 0,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "numeric_like_text:column:customer_id"
+      ],
+      "priority": 0
+    },
+    {
+      "action_id": "fragmentation:11a62c23412b77477a71481aa2dc7323bcc61d076c8449076c4c58a8356c1bb1",
+      "rule_id": "fragmentation",
+      "operation_type": null,
+      "column_name": "city",
+      "parameters": {},
+      "decision": "abstain",
+      "reason": "Review category representations before normalization; similarity does not establish semantic equivalence.",
+      "evidence": [
+        {
+          "source": "quality",
+          "metric": "observed_non_dominant_count",
+          "value": 2,
+          "threshold": null
+        }
+      ],
+      "issue_ids": [
+        "potential_category_fragmentation:column:city"
+      ],
+      "priority": 60
+    }
+  ],
+  "summary": "1 actions eligible for explicit execution, 1 items require review, and 2 abstentions. Identifiers are protected. No transformations were executed."
+}

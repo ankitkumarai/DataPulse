@@ -1,0 +1,216 @@
+{
+  "dataset_id": "733bd281-7303-4ed7-985f-3531d40dd747",
+  "rule_version": "phase3-v1",
+  "profile_rule_version": "phase2-v1",
+  "overall_score": 86.81,
+  "overall_status": "good",
+  "overall_formula": "round(sum(dimension.score * dimension.effective_weight), 2)",
+  "assessed_dimension_count": 5,
+  "dimensions": [
+    {
+      "dimension": "completeness",
+      "score": 80.0,
+      "status": "good",
+      "weight": 0.3,
+      "effective_weight": 0.3,
+      "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+      "explanation": "Completeness measures present cells using pandas null semantics; CSV empty strings are values.",
+      "indicators": {
+        "missing_cells": 8,
+        "all_null_columns": 1,
+        "affected_count": 8,
+        "evaluated_count": 40
+      },
+      "issue_count": 1
+    },
+    {
+      "dimension": "uniqueness",
+      "score": 87.5,
+      "status": "good",
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+      "explanation": "Uniqueness measures full-row repetitions. Identifier and high-cardinality columns incur no penalty.",
+      "indicators": {
+        "duplicate_rows": 1,
+        "potential_identifier_columns": 0,
+        "high_cardinality_columns": 0,
+        "affected_count": 1,
+        "evaluated_count": 8
+      },
+      "issue_count": 1
+    },
+    {
+      "dimension": "validity",
+      "score": 100.0,
+      "status": "excellent",
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+      "explanation": "Validity screens assessed non-null native numeric values for infinity only; schema uncertainty is advisory, not proof of invalidity.",
+      "indicators": {
+        "positive_infinity_count": 0,
+        "negative_infinity_count": 0,
+        "unrepresentable_count": 0,
+        "affected_count": 0,
+        "evaluated_count": 16
+      },
+      "issue_count": 0
+    },
+    {
+      "dimension": "consistency",
+      "score": 75.0,
+      "status": "good",
+      "weight": 0.15,
+      "effective_weight": 0.15,
+      "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+      "explanation": "Consistency screens only observed, untruncated top-category labels for potential case/whitespace fragmentation. Coverage is partial; categorical missingness is scored only under completeness.",
+      "indicators": {
+        "observed_category_occurrences": 8,
+        "categorical_non_null_count": 8,
+        "category_observation_percentage": 100.0,
+        "categorical_missing_count": 0,
+        "fragmented_columns": 1,
+        "excluded_truncated_labels": 0,
+        "excluded_ambiguous_labels": 0,
+        "constant_columns": 1,
+        "affected_count": 2,
+        "evaluated_count": 8
+      },
+      "issue_count": 2
+    },
+    {
+      "dimension": "outlier_health",
+      "score": 93.75,
+      "status": "excellent",
+      "weight": 0.15,
+      "effective_weight": 0.15,
+      "formula": "round(100 * (1 - affected_count / evaluated_count), 2)",
+      "explanation": "Outlier health measures the share within IQR fences among eligible finite numeric cells. Small samples, zero-IQR/unavailable fences, and identifiers are excluded. It measures investigation burden, not invalid data.",
+      "indicators": {
+        "potential_outlier_cells": 1,
+        "assessed_numeric_columns": 2,
+        "unassessed_numeric_columns": 0,
+        "excluded_identifier_columns": 0,
+        "excluded_context_columns": 0,
+        "affected_count": 1,
+        "evaluated_count": 16
+      },
+      "issue_count": 1
+    }
+  ],
+  "issues": [
+    {
+      "id": "all_null_column:column:optional",
+      "dimension": "completeness",
+      "category": "completeness",
+      "severity": "critical",
+      "title": "All null column",
+      "message": "Column \"optional\" has 8 missing values (100.00%). No observed values are available.",
+      "column_name": "optional",
+      "metric": "missing_percentage",
+      "value": 100.0,
+      "threshold": 50.0,
+      "affected_rows": 8,
+      "affected_percentage": 100.0,
+      "affects_score": true,
+      "recommendation": "Review source availability and the column's role before choosing treatment."
+    },
+    {
+      "id": "potential_category_fragmentation:column:city",
+      "dimension": "consistency",
+      "category": "consistency",
+      "severity": "warning",
+      "title": "Potential category fragmentation",
+      "message": "Column \"city\" has 1 potentially inconsistent representation groups in the available top categories, involving 2 non-dominant occurrences. Case/whitespace similarity does not establish semantic equivalence.",
+      "column_name": "city",
+      "metric": "observed_non_dominant_count",
+      "value": 2,
+      "threshold": null,
+      "affected_rows": 2,
+      "affected_percentage": 25.0,
+      "affects_score": true,
+      "recommendation": "Review category definitions and case/whitespace variants before any changes."
+    },
+    {
+      "id": "potential_statistical_outliers:column:amount",
+      "dimension": "outlier_health",
+      "category": "outlier",
+      "severity": "warning",
+      "title": "Potential statistical outliers",
+      "message": "Column \"amount\" has 1 potential statistical outliers (12.50% of assessed finite values) outside 1.5\u00d7IQR fences. Prevalence warrants particular review. These observations may be legitimate, especially in skewed distributions.",
+      "column_name": "amount",
+      "metric": "outlier_percentage",
+      "value": 12.5,
+      "threshold": 1.0,
+      "affected_rows": 1,
+      "affected_percentage": 12.5,
+      "affects_score": true,
+      "recommendation": "Investigate distribution shape, domain context, and source records before deciding whether treatment is warranted."
+    },
+    {
+      "id": "duplicate_rows:dataset",
+      "dimension": "uniqueness",
+      "category": "uniqueness",
+      "severity": "warning",
+      "title": "Duplicate rows",
+      "message": "1 duplicate rows detected (12.50%); counts exclude the first occurrence of each full row.",
+      "column_name": null,
+      "metric": "duplicate_row_percentage",
+      "value": 12.5,
+      "threshold": 5.0,
+      "affected_rows": 1,
+      "affected_percentage": 12.5,
+      "affects_score": true,
+      "recommendation": "Investigate record identity and whether repeated observations are intentional."
+    },
+    {
+      "id": "constant_column:column:notes",
+      "dimension": "consistency",
+      "category": "consistency",
+      "severity": "info",
+      "title": "Constant column",
+      "message": "Column \"notes\" contains only one distinct non-null value; this may be intentional.",
+      "column_name": "notes",
+      "metric": "unique_count",
+      "value": 1,
+      "threshold": null,
+      "affected_rows": null,
+      "affected_percentage": null,
+      "affects_score": false,
+      "recommendation": "Review the column's role; constants are not automatically defects."
+    }
+  ],
+  "recommendations": [
+    {
+      "issue_id": "all_null_column:column:optional",
+      "severity": "critical",
+      "message": "Review source availability and the column's role before choosing treatment."
+    },
+    {
+      "issue_id": "potential_category_fragmentation:column:city",
+      "severity": "warning",
+      "message": "Review category definitions and case/whitespace variants before any changes."
+    },
+    {
+      "issue_id": "potential_statistical_outliers:column:amount",
+      "severity": "warning",
+      "message": "Investigate distribution shape, domain context, and source records before deciding whether treatment is warranted."
+    },
+    {
+      "issue_id": "duplicate_rows:dataset",
+      "severity": "warning",
+      "message": "Investigate record identity and whether repeated observations are intentional."
+    },
+    {
+      "issue_id": "constant_column:column:notes",
+      "severity": "info",
+      "message": "Review the column's role; constants are not automatically defects."
+    }
+  ],
+  "total_issues": 5,
+  "critical_issue_count": 1,
+  "warning_issue_count": 3,
+  "info_issue_count": 1,
+  "summary": "Dataset contains 8 rows and 5 columns. Heuristic quality score: 86.81 (good); 5/5 dimensions assessed. 8 missing cells and 1 duplicate rows. Issues: 1 critical, 3 warning, 1 informational. Unassessed dimensions are excluded and weights are renormalized; a high score does not validate unassessed properties. No cleaning was performed."
+}

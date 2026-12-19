@@ -1,0 +1,154 @@
+{
+  "dataset_id": "dd540a5f-7965-4cf9-97f1-f42890f311a2",
+  "analysis_version": "phase6-v1",
+  "source": "original",
+  "options": {
+    "top_n_categories": 10,
+    "max_correlation_columns": 100,
+    "minimum_correlation_pairs": 3,
+    "strong_correlation_threshold": 0.7,
+    "symmetric_skewness_threshold": 0.5,
+    "dominant_category_percentage": 80.0
+  },
+  "row_count": 4,
+  "column_count": 2,
+  "feature_types": {
+    "numeric": [],
+    "categorical": [
+      "city",
+      "value"
+    ],
+    "boolean": [],
+    "datetime": [],
+    "datetime_candidate": [],
+    "text": [],
+    "identifier": [],
+    "unknown": []
+  },
+  "feature_type_counts": {
+    "numeric": 0,
+    "categorical": 2,
+    "boolean": 0,
+    "datetime": 0,
+    "datetime_candidate": 0,
+    "text": 0,
+    "identifier": 0,
+    "unknown": 0
+  },
+  "numeric_analysis": [],
+  "categorical_analysis": [
+    {
+      "column_name": "city",
+      "unique_count": 3,
+      "missing_count": 0,
+      "non_null_count": 4,
+      "top_values": [
+        {
+          "value": "North",
+          "count": 2,
+          "percentage": 50.0,
+          "value_truncated": false
+        },
+        {
+          "value": " North ",
+          "count": 1,
+          "percentage": 25.0,
+          "value_truncated": false
+        },
+        {
+          "value": "South",
+          "count": 1,
+          "percentage": 25.0,
+          "value_truncated": false
+        }
+      ],
+      "top_category_percentage": 50.0,
+      "omitted_category_count": 0
+    },
+    {
+      "column_name": "value",
+      "unique_count": 3,
+      "missing_count": 0,
+      "non_null_count": 4,
+      "top_values": [
+        {
+          "value": "",
+          "count": 2,
+          "percentage": 50.0,
+          "value_truncated": false
+        },
+        {
+          "value": "10",
+          "count": 1,
+          "percentage": 25.0,
+          "value_truncated": false
+        },
+        {
+          "value": "20",
+          "count": 1,
+          "percentage": 25.0,
+          "value_truncated": false
+        }
+      ],
+      "top_category_percentage": 50.0,
+      "omitted_category_count": 0
+    }
+  ],
+  "datetime_analysis": [],
+  "text_analysis": [],
+  "missingness": [
+    {
+      "column_name": "city",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    {
+      "column_name": "value",
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    }
+  ],
+  "missing_cell_count": 0,
+  "duplicate_row_count": 1,
+  "correlations": {
+    "columns": [],
+    "method": "pearson",
+    "matrix": [],
+    "pair_counts": [],
+    "strong_pairs": [],
+    "excluded_columns": [
+      {
+        "column_name": "city",
+        "reason": "semantic_type:categorical"
+      },
+      {
+        "column_name": "value",
+        "reason": "semantic_type:categorical"
+      }
+    ],
+    "minimum_pairs": 3,
+    "unavailable_policy": "Null means insufficient pairwise finite observations or zero variance."
+  },
+  "relationships": [],
+  "grouped_relationships_status": "deferred: numeric Pearson relationships only",
+  "flags": {
+    "has_numeric_data": false,
+    "has_categorical_data": true,
+    "has_datetime_data": false,
+    "has_text_data": false,
+    "has_missing_values": false,
+    "has_strong_correlations": false,
+    "has_high_cardinality_columns": false,
+    "has_potential_identifiers": false
+  },
+  "findings": [],
+  "summary": "Analyzed 4 rows and 2 columns from original data. 0 analytical numeric columns and 0 strong Pearson pairs. Descriptive analysis only; no cleaning or causal inference was performed.",
+  "limitations": [
+    "Only bounded category labels are exposed; no raw text or rows are returned.",
+    "Date-like strings are not converted; only native datetimes receive temporal analysis.",
+    "Infinity is excluded from temporary calculations, not changed in the dataset.",
+    "Pearson uses pairwise finite observations; sample counts may differ by pair.",
+    "Grouped categorical/numeric summaries and entropy are deferred.",
+    "No charts, significance tests, normality tests, or LLM narratives."
+  ]
+}

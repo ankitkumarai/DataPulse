@@ -1,0 +1,57 @@
+{
+  "operations": [
+    {
+      "operation_id": "step-0",
+      "reason": "Explicit integration request",
+      "column_name": "value",
+      "operation_type": "standardize_missing_values",
+      "parameters": {
+        "tokens": [
+          "",
+          "NA",
+          "N/A",
+          "na",
+          "n/a",
+          "NULL",
+          "null",
+          "None",
+          "none"
+        ],
+        "strip": true
+      }
+    },
+    {
+      "operation_id": "step-1",
+      "reason": "Explicit integration request",
+      "column_name": "value",
+      "operation_type": "convert_numeric_like",
+      "parameters": {
+        "errors": "raise"
+      }
+    },
+    {
+      "operation_id": "step-2",
+      "reason": "Explicit integration request",
+      "column_name": "value",
+      "operation_type": "impute_numeric",
+      "parameters": {
+        "strategy": "median"
+      }
+    },
+    {
+      "operation_id": "step-3",
+      "reason": "Explicit integration request",
+      "column_name": "city",
+      "operation_type": "normalize_whitespace",
+      "parameters": {}
+    },
+    {
+      "operation_id": "step-4",
+      "reason": "Explicit integration request",
+      "operation_type": "remove_duplicates",
+      "parameters": {
+        "keep": "first"
+      }
+    }
+  ]
+}

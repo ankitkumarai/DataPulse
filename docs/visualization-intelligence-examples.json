@@ -1,0 +1,521 @@
+{
+  "employee": [
+    {
+      "type": "donut",
+      "columns": [
+        "gender"
+      ],
+      "aggregation": "eda_category_counts",
+      "intent": "composition"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "department",
+        "salary"
+      ],
+      "aggregation": "mean",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "salary"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "scatter",
+      "columns": [
+        "age",
+        "experience"
+      ],
+      "aggregation": null,
+      "intent": "relationship"
+    },
+    {
+      "type": "correlation_heatmap",
+      "columns": [
+        "age",
+        "experience",
+        "salary",
+        "score",
+        "study_hours"
+      ],
+      "aggregation": "eda_pearson_matrix",
+      "intent": "correlation"
+    },
+    {
+      "type": "line",
+      "columns": [
+        "joining_year"
+      ],
+      "aggregation": "period_count",
+      "intent": "trend"
+    },
+    {
+      "type": "area",
+      "columns": [
+        "joining_year"
+      ],
+      "aggregation": "cumulative_count",
+      "intent": "cumulative_change"
+    },
+    {
+      "type": "missingness_bar",
+      "columns": [
+        "optional"
+      ],
+      "aggregation": "eda_missing_counts",
+      "intent": "missingness"
+    },
+    {
+      "type": "box",
+      "columns": [
+        "salary"
+      ],
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "intent": "outlier_analysis"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "department"
+      ],
+      "aggregation": "eda_top_category_counts",
+      "intent": "ranking"
+    },
+    {
+      "type": "donut",
+      "columns": [
+        "education"
+      ],
+      "aggregation": "eda_category_counts",
+      "intent": "composition"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "education",
+        "salary"
+      ],
+      "aggregation": "mean",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "age"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "scatter",
+      "columns": [
+        "salary",
+        "study_hours"
+      ],
+      "aggregation": null,
+      "intent": "relationship"
+    },
+    {
+      "type": "box",
+      "columns": [
+        "age"
+      ],
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "intent": "outlier_analysis"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "education"
+      ],
+      "aggregation": "eda_top_category_counts",
+      "intent": "ranking"
+    },
+    {
+      "type": "donut",
+      "columns": [
+        "department"
+      ],
+      "aggregation": "eda_category_counts",
+      "intent": "composition"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "gender",
+        "salary"
+      ],
+      "aggregation": "mean",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "experience"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "scatter",
+      "columns": [
+        "age",
+        "score"
+      ],
+      "aggregation": null,
+      "intent": "relationship"
+    }
+  ],
+  "student": [
+    {
+      "type": "donut",
+      "columns": [
+        "gender"
+      ],
+      "aggregation": "eda_category_counts",
+      "intent": "composition"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "education",
+        "age"
+      ],
+      "aggregation": "mean",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "age"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "scatter",
+      "columns": [
+        "age",
+        "attendance"
+      ],
+      "aggregation": null,
+      "intent": "relationship"
+    },
+    {
+      "type": "correlation_heatmap",
+      "columns": [
+        "age",
+        "attendance",
+        "math_score",
+        "science_score",
+        "study_hours"
+      ],
+      "aggregation": "eda_pearson_matrix",
+      "intent": "correlation"
+    },
+    {
+      "type": "box",
+      "columns": [
+        "age"
+      ],
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "intent": "outlier_analysis"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "education"
+      ],
+      "aggregation": "eda_top_category_counts",
+      "intent": "ranking"
+    },
+    {
+      "type": "donut",
+      "columns": [
+        "education"
+      ],
+      "aggregation": "eda_category_counts",
+      "intent": "composition"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "gender",
+        "age"
+      ],
+      "aggregation": "mean",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "attendance"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "scatter",
+      "columns": [
+        "math_score",
+        "study_hours"
+      ],
+      "aggregation": null,
+      "intent": "relationship"
+    },
+    {
+      "type": "box",
+      "columns": [
+        "attendance"
+      ],
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "intent": "outlier_analysis"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "gender"
+      ],
+      "aggregation": "eda_top_category_counts",
+      "intent": "ranking"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "education",
+        "attendance"
+      ],
+      "aggregation": "mean",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "math_score"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "scatter",
+      "columns": [
+        "age",
+        "science_score"
+      ],
+      "aggregation": null,
+      "intent": "relationship"
+    },
+    {
+      "type": "box",
+      "columns": [
+        "math_score"
+      ],
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "intent": "outlier_analysis"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "education",
+        "math_score"
+      ],
+      "aggregation": "mean",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "science_score"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "scatter",
+      "columns": [
+        "age",
+        "math_score"
+      ],
+      "aggregation": null,
+      "intent": "relationship"
+    }
+  ],
+  "sales": [
+    {
+      "type": "donut",
+      "columns": [
+        "region"
+      ],
+      "aggregation": "eda_category_counts",
+      "intent": "composition"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "category",
+        "quantity"
+      ],
+      "aggregation": "sum",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "profit"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "scatter",
+      "columns": [
+        "profit",
+        "sales"
+      ],
+      "aggregation": null,
+      "intent": "relationship"
+    },
+    {
+      "type": "correlation_heatmap",
+      "columns": [
+        "profit",
+        "quantity",
+        "sales"
+      ],
+      "aggregation": "eda_pearson_matrix",
+      "intent": "correlation"
+    },
+    {
+      "type": "line",
+      "columns": [
+        "order_date",
+        "profit"
+      ],
+      "aggregation": null,
+      "intent": "trend"
+    },
+    {
+      "type": "area",
+      "columns": [
+        "order_date",
+        "sales"
+      ],
+      "aggregation": "cumulative_sum",
+      "intent": "cumulative_change"
+    },
+    {
+      "type": "box",
+      "columns": [
+        "profit"
+      ],
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "intent": "outlier_analysis"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "category"
+      ],
+      "aggregation": "eda_top_category_counts",
+      "intent": "ranking"
+    },
+    {
+      "type": "donut",
+      "columns": [
+        "category"
+      ],
+      "aggregation": "eda_category_counts",
+      "intent": "composition"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "region",
+        "quantity"
+      ],
+      "aggregation": "sum",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "quantity"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "line",
+      "columns": [
+        "order_date",
+        "quantity"
+      ],
+      "aggregation": null,
+      "intent": "trend"
+    },
+    {
+      "type": "box",
+      "columns": [
+        "quantity"
+      ],
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "intent": "outlier_analysis"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "region"
+      ],
+      "aggregation": "eda_top_category_counts",
+      "intent": "ranking"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "category",
+        "sales"
+      ],
+      "aggregation": "sum",
+      "intent": "comparison"
+    },
+    {
+      "type": "histogram",
+      "columns": [
+        "sales"
+      ],
+      "aggregation": "equal_width_histogram_counts",
+      "intent": "distribution"
+    },
+    {
+      "type": "line",
+      "columns": [
+        "order_date",
+        "sales"
+      ],
+      "aggregation": null,
+      "intent": "trend"
+    },
+    {
+      "type": "box",
+      "columns": [
+        "sales"
+      ],
+      "aggregation": "eda_quartiles_min_max_whiskers",
+      "intent": "outlier_analysis"
+    },
+    {
+      "type": "bar",
+      "columns": [
+        "region",
+        "sales"
+      ],
+      "aggregation": "sum",
+      "intent": "comparison"
+    }
+  ]
+}

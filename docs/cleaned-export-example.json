@@ -1,0 +1,207 @@
+{
+  "dataset_id": "ee6f8100-377c-45fb-b4e2-8c4ab320d2d9",
+  "execution_id": "cad3bc6f-4173-6fdd-577d-9d714f65b9a2",
+  "status": "completed",
+  "plan_version": "1.0",
+  "plan_hash": "cad3bc6f41736fdd577d9d714f65b9a2504708a9d0ca306cb16ccfaf4b67cdf8",
+  "source_hash": "ebcf61d48befe93786a104da7e2766416a76a63f0491c6d8d596cd13ac0fdad8",
+  "source_artifact": "original",
+  "created_at": "2026-09-30T10:40:36.048628Z",
+  "actions_proposed": 2,
+  "review_actions": 1,
+  "abstained_actions": 2,
+  "actions_skipped": 3,
+  "result": {
+    "dataset_id": "ee6f8100-377c-45fb-b4e2-8c4ab320d2d9",
+    "engine_version": "phase4-v1",
+    "persisted": true,
+    "original_row_count": 101,
+    "cleaned_row_count": 100,
+    "original_column_count": 5,
+    "cleaned_column_count": 5,
+    "operations_applied": 2,
+    "rows_removed": 1,
+    "columns_removed": [],
+    "audit_log": [
+      {
+        "operation_id": "duplicates:dataset",
+        "operation_type": "remove_duplicates",
+        "column_name": null,
+        "parameters": {
+          "keep": "first"
+        },
+        "reason": "Exact full-row repetitions below 5% are eligible for removal; repeated observations may still be intentional.",
+        "rows_before": 101,
+        "rows_after": 100,
+        "columns_before": 5,
+        "columns_after": 5,
+        "rows_affected": 1,
+        "cells_changed": 5,
+        "rows_removed": 1,
+        "percentage_removed": 0.9900990099009901,
+        "columns_affected": [
+          "record_id",
+          "city",
+          "amount",
+          "review",
+          "abstain"
+        ],
+        "columns_removed": [],
+        "before_missing": 80,
+        "after_missing": 80,
+        "dtype_before": {
+          "record_id": "object",
+          "city": "object",
+          "amount": "object",
+          "review": "object",
+          "abstain": "object"
+        },
+        "dtype_after": {
+          "record_id": "object",
+          "city": "object",
+          "amount": "object",
+          "review": "object",
+          "abstain": "object"
+        },
+        "details": {
+          "duplicate_rows_removed": 1
+        },
+        "validation": {
+          "passed": true,
+          "checks": [
+            {
+              "name": "row_count_and_index",
+              "passed": true
+            },
+            {
+              "name": "column_identity_and_order",
+              "passed": true
+            },
+            {
+              "name": "no_new_rows",
+              "passed": true
+            },
+            {
+              "name": "no_unexpected_empty_rows",
+              "passed": true
+            },
+            {
+              "name": "untargeted_values_and_dtypes",
+              "passed": true
+            },
+            {
+              "name": "exact_duplicate_postcondition",
+              "passed": true
+            }
+          ],
+          "errors": [],
+          "warnings": []
+        }
+      },
+      {
+        "operation_id": "whitespace:11a62c23412b77477a71481aa2dc7323bcc61d076c8449076c4c58a8356c1bb1",
+        "operation_type": "normalize_whitespace",
+        "column_name": "city",
+        "parameters": {},
+        "reason": "Observed outer whitespace can be trimmed without changing case, punctuation, or internal spacing.",
+        "rows_before": 100,
+        "rows_after": 100,
+        "columns_before": 5,
+        "columns_after": 5,
+        "rows_affected": 50,
+        "cells_changed": 50,
+        "rows_removed": 0,
+        "percentage_removed": 0.0,
+        "columns_affected": [
+          "city"
+        ],
+        "columns_removed": [],
+        "before_missing": 0,
+        "after_missing": 0,
+        "dtype_before": {
+          "record_id": "object",
+          "city": "object",
+          "amount": "object",
+          "review": "object",
+          "abstain": "object"
+        },
+        "dtype_after": {
+          "record_id": "object",
+          "city": "object",
+          "amount": "object",
+          "review": "object",
+          "abstain": "object"
+        },
+        "details": {},
+        "validation": {
+          "passed": true,
+          "checks": [
+            {
+              "name": "row_count_and_index",
+              "passed": true
+            },
+            {
+              "name": "column_identity_and_order",
+              "passed": true
+            },
+            {
+              "name": "no_new_rows",
+              "passed": true
+            },
+            {
+              "name": "no_unexpected_empty_rows",
+              "passed": true
+            },
+            {
+              "name": "untargeted_values_and_dtypes",
+              "passed": true
+            },
+            {
+              "name": "unchanged_cells_preserved",
+              "passed": true
+            },
+            {
+              "name": "missingness_preserved",
+              "passed": true
+            }
+          ],
+          "errors": [],
+          "warnings": []
+        }
+      }
+    ],
+    "validation_result": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "all_operation_postconditions",
+          "passed": true
+        },
+        {
+          "name": "row_and_column_accounting",
+          "passed": true
+        }
+      ],
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "artifacts": [
+    {
+      "format": "csv",
+      "filename": "sample_cleaned.csv",
+      "size_bytes": 1957,
+      "sha256": "fd77315d621869ad39234d17a7cace9dd94d3032ee6503aba2713935388ce7d2"
+    },
+    {
+      "format": "xlsx",
+      "filename": "sample_cleaned.xlsx",
+      "size_bytes": 7152,
+      "sha256": "d2987da20b05522d74deae088315a08efb3726225440eb1eadafc72d62dbe3e0"
+    }
+  ],
+  "warnings": [
+    "CSV has no cell types; missing values use empty fields. Excel preserves text, numbers and booleans; dates and numbers beyond Excel precision use lossless text. Excel represents empty strings as blank cells."
+  ],
+  "error_code": null
+}
